@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Danfo Router · Ikorodu to Maryland</title>
+  <meta name="description" content="Find the fastest danfo route from Ikorodu to Maryland at any time of day, using A* search.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6"/></svg>
+        <span class="logo-dot"></span>
+      </span>
+      <span class="brand-name">Danfo Router</span>
+      <span class="tag">Ikorodu – Maryland</span>
+    </div>
+    <nav class="nav">
+      <a href="#plan" class="nav-link nav-link--active">Plan trip</a>
+      <a href="#compare" class="nav-link">How it works</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <div class="col col--side">
+      <section class="card" id="plan" aria-labelledby="plan-title">
+        <h2 id="plan-title" class="card-title">Plan your trip</h2>
+
+        <div class="trip-fields">
+          <label class="field">
+            <span class="label">From</span>
+            <span class="select-wrap">
+              <span class="dot" aria-hidden="true"></span>
+              <select id="from"></select>
+            </span>
+          </label>
+          <button type="button" class="swap" id="swap" aria-label="Swap start and destination">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16"/><path d="M4 8l4-4 4 4"/><path d="M16 20V4"/><path d="M12 16l4 4 4-4"/></svg>
+          </button>
+          <label class="field">
+            <span class="label">To</span>
+            <span class="select-wrap">
+              <svg class="flag" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/></svg>
+              <select id="to"></select>
+            </span>
+          </label>
+        </div>
+
+        <div class="group">
+          <div class="row-between">
+            <label class="label" for="hour">Leaving at</label>
+            <output class="time" id="hour-out" for="hour">7:00 AM</output>
+          </div>
+          <input type="range" id="hour" min="5" max="22" step="1" value="7" aria-describedby="hour-help">
+          <div class="row-between caption"><span>5 AM</span><span id="hour-hint">Morning rush</span><span>10 PM</span></div>
+          <p class="caption" id="hour-help">Traffic follows the time you leave. Rush hours are around 6 to 9 AM and 4 to 7 PM.</p>
+        </div>
+
+        <div class="group">
+          <span class="label" id="cond-label">Something on the road?</span>
+          <div class="chips" role="group" aria-labelledby="cond-label">
+            <button type="button" class="chip" id="roadblock" aria-pressed="false">Add a roadblock</button>
+            <button type="button" class="chip" id="flood" aria-pressed="false">Add flooding</button>
+          </div>
+          <p class="caption">Puts a roadblock or flood on your usual route so you can see the router go around it.</p>
+        </div>
+
+        <div class="group">
+          <span class="label" id="method-label">Search method</span>
+          <div class="segmented" role="group" aria-labelledby="method-label" id="method">
+            <button type="button" data-method="astar" aria-pressed="true">A*</button>
+            <button type="button" data-method="ucs" aria-pressed="false">Dijkstra</button>
+            <button type="button" data-method="weighted" aria-pressed="false">Weighted A*</button>
+          </div>
+          <p class="caption" id="method-help">Searches towards your destination first. Always finds the fastest route.</p>
+        </div>
+
+        <button type="button" class="btn-primary" id="go">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h6a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h6"/></svg>
+          <span>Find fastest route</span>
+        </button>
+      </section>
+
+      <section class="card" aria-live="polite" id="result">
+        <span class="caption" id="r-caption">Loading the road map…</span>
+        <div class="result-head">
+          <span class="big-number" id="r-time">–</span>
+          <span class="muted num" id="r-meta"></span>
+        </div>
+        <span class="badge" id="r-badge" hidden></span>
+        <p class="muted small" id="r-note"></p>
+        <ol class="timeline" id="r-stops"></ol>
+      </section>
+    </div>
+
+    <div class="col col--main">
+      <div class="map-card">
+        <div id="map" role="region" aria-label="Map of the route"></div>
+        <div class="legend">
+          <span><i class="sw sw--route"></i>Fastest route</span>
+          <span><i class="sw sw--usual"></i>Usual route</span>
+          <span><i class="sw sw--jam"></i>Heavy traffic</span>
+        </div>
+      </div>
+
+      <section class="card" id="compare" aria-labelledby="compare-title">
+        <h2 id="compare-title" class="card-title">How the methods compare</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Method</th><th class="r">Time</th><th class="r">Nodes explored</th><th class="r">Search time</th></tr></thead>
+            <tbody id="compare-body"></tbody>
+          </table>
+        </div>
+        <p class="caption">All three methods look for the fastest route; they differ in how much of the map they check to find it. Nodes explored counts the junctions each one checked: same travel time with fewer nodes means a smarter search. Weighted A* uses ε = 0.5.</p>
+      </section>
+
+      <section class="card" aria-labelledby="about-title">
+        <h2 id="about-title" class="card-title">How this works</h2>
+        <div class="about">
+          <div>
+            <h3>Using it</h3>
+            <p>Pick where you are starting and where you are going, then move the slider to the time you plan to leave. The purple line is the fastest route; the dotted line is the route most people take. Tap ⇅ to go the other way.</p>
+          </div>
+          <div>
+            <h3>What is real</h3>
+            <p>The roads, junctions and distances come from OpenStreetMap, and the normal driving time on each road comes from its speed limit.</p>
+          </div>
+          <div>
+            <h3>What is estimated</h3>
+            <p>Traffic is not live. It is simulated to match a typical weekday: Ikorodu Garage to Maryland takes about 1 hour 30 minutes at 7 AM and about 1 hour at midday. Treat the times as estimates.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">Road data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
