@@ -1,6 +1,10 @@
 # Danfo/BRT Dynamic Commute Router
 
-Fastest-route planning for the Ikorodu–Maryland corridor in Lagos (Ikorodu Garage, Mile 12, Ketu, Ojota, Maryland) under changing traffic conditions, using A* and dynamically weighted A* search.
+**Live demo:** [danfo-router.vercel.app](https://danfo-router.vercel.app)
+
+![Danfo Router on a laptop](docs/screenshot.png)
+
+Fastest-route planning for the Ikorodu to Maryland corridor in Lagos (Ikorodu Garage, Mile 12, Ketu, Ojota, Maryland) under changing traffic conditions, using A* and dynamically weighted A* search.
 
 Road data comes from OpenStreetMap. Delays are simulated and applied to edge costs: hour-of-day congestion on main roads, extra slowdown around known jam points (Mile 12, Ketu, Ojota, Ikorodu Garage), random roadblocks and flooded roads. The router compares:
 
