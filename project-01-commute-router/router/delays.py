@@ -13,11 +13,17 @@ HOTSPOTS = ["Mile 12", "Ketu", "Ojota", "Ikorodu Garage"]
 HOTSPOT_RADIUS_M = 700
 
 # slowdown ranges at the worst peak (level 1), scaled down by HOURLY_LEVEL.
-# Tuned so Ikorodu Garage -> Maryland on the usual route takes about 1 h 30 min
-# at 07:00, about 1 h at midday and about 25 min with empty roads.
-MAIN_FACTOR = (1.7, 2.8)
+# Tuned so Ikorodu Garage -> Maryland by car on the usual route takes about
+# 1 h 30 min at 07:00, about 1 h at midday and about 25 min with empty roads.
+MAIN_FACTOR = (1.2, 2.2)
 MINOR_FACTOR = (0.8, 1.5)
-HOTSPOT_FACTOR = (1.4, 2.8)
+HOTSPOT_FACTOR = (1.0, 2.2)
+
+# BRT lane: closed to cars and danfos. BRT buses use it and are slowed only
+# by stations and junction crossings, not by general traffic.
+BUSWAY = "busway"
+BRT_FACTOR = (0.2, 0.5)
+MODES = ["car", "brt"]
 
 # relative congestion by hour of day (0 = empty roads, 1 = worst peak)
 HOURLY_LEVEL = {
@@ -48,16 +54,19 @@ def hotspot_edges(graph):
     return found
 
 
-def make_costs(graph, scenario="free_flow", seed=0, n_incidents=5, flood_radius_m=400):
+def make_costs(graph, scenario="free_flow", seed=0, n_incidents=5, flood_radius_m=400, mode="car"):
     """Edge costs in seconds for a scenario. Flooded edges are math.inf."""
     if scenario not in SCENARIOS:
         raise ValueError(f"scenario must be one of {SCENARIOS}")
 
     if scenario in RUSH_HOUR:
-        return costs_at_hour(graph, RUSH_HOUR[scenario], seed)
+        return costs_at_hour(graph, RUSH_HOUR[scenario], seed, mode)
 
     rnd = random.Random(seed)
-    costs = {(u, v): e.base_time_s for u, v, e in graph.edges()}
+    costs = {}
+    for u, v, e in graph.edges():
+        closed = e.road_type == BUSWAY and mode == "car"
+        costs[(u, v)] = math.inf if closed else e.base_time_s
 
     if scenario == "roadblock":
         edges = [(u, v) for u, v, e in graph.edges() if e.road_type in MAIN_ROADS]
@@ -77,16 +86,27 @@ def make_costs(graph, scenario="free_flow", seed=0, n_incidents=5, flood_radius_
     return costs
 
 
-def costs_at_hour(graph, hour, seed=0):
+def costs_at_hour(graph, hour, seed=0, mode="car"):
     """Edge costs for a departure hour, scaled by HOURLY_LEVEL."""
+    if mode not in MODES:
+        raise ValueError(f"mode must be one of {MODES}")
     level = HOURLY_LEVEL[hour % 24]
     rnd = random.Random(seed * 100 + hour)
     costs = {}
+    bus = set()
     for u, v, e in graph.edges():
-        lo, hi = MAIN_FACTOR if e.road_type in MAIN_ROADS else MINOR_FACTOR
+        if e.road_type == BUSWAY:
+            bus.add((u, v))
+            lo, hi = BRT_FACTOR
+        else:
+            lo, hi = MAIN_FACTOR if e.road_type in MAIN_ROADS else MINOR_FACTOR
         costs[(u, v)] = e.base_time_s * (1 + level * rnd.uniform(lo, hi))
     for k in hotspot_edges(graph):
-        costs[k] *= 1 + level * rnd.uniform(*HOTSPOT_FACTOR)
+        if k not in bus:
+            costs[k] *= 1 + level * rnd.uniform(*HOTSPOT_FACTOR)
+    if mode == "car":
+        for k in bus:
+            costs[k] = math.inf
     return costs
 
 

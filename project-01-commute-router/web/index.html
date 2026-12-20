@@ -54,6 +54,15 @@
         </div>
 
         <div class="group">
+          <span class="label" id="mode-label">Travelling by</span>
+          <div class="segmented segmented--2" role="group" aria-labelledby="mode-label" id="mode">
+            <button type="button" data-mode="car" aria-pressed="true">Danfo or car</button>
+            <button type="button" data-mode="brt" aria-pressed="false">BRT bus</button>
+          </div>
+          <p class="caption" id="mode-help">Uses the normal roads. The BRT lane is for BRT buses only.</p>
+        </div>
+
+        <div class="group">
           <div class="row-between">
             <label class="label" for="hour">Leaving at</label>
             <output class="time" id="hour-out" for="hour">7:00 AM</output>
@@ -134,7 +143,7 @@
           </div>
           <div>
             <h3>What is estimated</h3>
-            <p>Traffic is not live. It is simulated to match a typical weekday: Ikorodu Garage to Maryland takes about 1 hour 30 minutes at 7 AM and about 1 hour at midday. Treat the times as estimates.</p>
+            <p>Traffic is not live. It is simulated to match a typical weekday: by danfo or car, Ikorodu Garage to Maryland takes about 1 hour 30 minutes at 7 AM and about 1 hour at midday. BRT times count time on the lane only, not waiting at the station. Treat the times as estimates.</p>
           </div>
         </div>
       </section>

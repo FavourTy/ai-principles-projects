@@ -22,10 +22,11 @@ export class RoadGraph {
     this.baseTime = new Float64Array(m);
     this.isMain = new Uint8Array(m);
     this.isHotspot = new Uint8Array(m);
+    this.isBusway = new Uint8Array(m);
 
-    data.edges.forEach(([u, v, len, t, main, hot], i) => {
+    data.edges.forEach(([u, v, len, t, main, hot, bus = 0], i) => {
       this.from[i] = u; this.to[i] = v; this.length[i] = len;
-      this.baseTime[i] = t; this.isMain[i] = main; this.isHotspot[i] = hot;
+      this.baseTime[i] = t; this.isMain[i] = main; this.isHotspot[i] = hot; this.isBusway[i] = bus;
     });
 
     // compressed adjacency: edges leaving node u are outEdges[start[u] .. start[u+1])

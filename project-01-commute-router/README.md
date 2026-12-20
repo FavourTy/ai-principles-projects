@@ -67,6 +67,7 @@ app.py             Streamlit demo
 
 ## Notes
 
+- Cars and danfos are kept off the BRT lane (tagged `busway` in OpenStreetMap). The BRT mode lets buses use it, slowed only by stations and junction crossings. BRT times do not include waiting at the station.
 - Stop coordinates are approximate and are snapped to the nearest road node.
 - Congestion levels, hotspot factors and fuel figures in `router/delays.py` are assumptions.
 - Map data © OpenStreetMap contributors, ODbL.

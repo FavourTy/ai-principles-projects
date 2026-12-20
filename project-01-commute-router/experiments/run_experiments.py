@@ -106,6 +106,7 @@ def daily_commute(graph, origin="Ikorodu Garage", destination="Maryland", hours=
         costs = costs_at_hour(graph, h)
         live = astar(graph, costs, s, t)
         ucs = uniform_cost_search(graph, costs, s, t)
+        brt = astar(graph, costs_at_hour(graph, h, mode="brt"), s, t)
         rows.append({
             "hour": h,
             "live_route_min": live.cost / 60,
@@ -113,6 +114,7 @@ def daily_commute(graph, origin="Ikorodu Garage", destination="Maryland", hours=
             "live_route_km": route_length_km(graph, live.path),
             "astar_expanded": live.nodes_expanded,
             "ucs_expanded": ucs.nodes_expanded,
+            "brt_route_min": brt.cost / 60,
         })
     return pd.DataFrame(rows)
 

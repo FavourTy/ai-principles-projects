@@ -8,13 +8,14 @@ const $ = (id) => document.getElementById(id);
 
 const ui = {
   from: $("from"), to: $("to"), swap: $("swap"), hour: $("hour"), hourOut: $("hour-out"), hourHint: $("hour-hint"),
-  roadblock: $("roadblock"), flood: $("flood"), method: $("method"), go: $("go"),
+  roadblock: $("roadblock"), flood: $("flood"), method: $("method"), modeGroup: $("mode"), go: $("go"),
   caption: $("r-caption"), time: $("r-time"), meta: $("r-meta"), badge: $("r-badge"), note: $("r-note"),
   stops: $("r-stops"), compare: $("compare-body"),
 };
 
 let graph = null;
 let method = "astar";
+let mode = "car";
 
 const map = L.map("map", { zoomControl: false, scrollWheelZoom: false }).setView([6.595, 3.43], 12);
 L.control.zoom({ position: "topright" }).addTo(map);
@@ -35,6 +36,10 @@ const minutes = (s) => {
   if (s === Infinity) return "Blocked";
   const m = Math.round(s / 60);
   return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${pad(m % 60)} min`;
+};
+const MODE_HELP = {
+  car: "Uses the normal roads. The BRT lane is for BRT buses only.",
+  brt: "Uses the BRT lane where it can. Time on the lane only, not waiting at the station.",
 };
 const METHOD_HELP = {
   astar: "Searches towards your destination first. Always finds the fastest route.",
@@ -83,6 +88,7 @@ function run() {
   const hour = Number(ui.hour.value);
   ui.hourOut.textContent = clock(hour);
   $("method-help").textContent = METHOD_HELP[method];
+  $("mode-help").textContent = MODE_HELP[mode];
   ui.hourHint.textContent = hourHint(hour);
 
   if (start === goal) {
@@ -95,9 +101,9 @@ function run() {
     return;
   }
 
-  const night = costsAtHour(graph, 3);
+  const night = costsAtHour(graph, 3, 0, mode);
   const usual = astar(graph, night, start, goal);
-  const costs = costsAtHour(graph, hour);
+  const costs = costsAtHour(graph, hour, 0, mode);
 
   const incidents = [];
   if (ui.roadblock.getAttribute("aria-pressed") === "true") incidents.push(["roadblock", addRoadblock(graph, costs, usual.path)]);
@@ -171,7 +177,7 @@ function run() {
   } else {
     const km = routeLengthKm(graph, chosen.edges);
     const litres = routeFuelLitres(graph, chosen.edges, costs);
-    ui.caption.textContent = `Fastest route · leaving ${clock(hour)}`;
+    ui.caption.textContent = `${mode === "brt" ? "BRT bus" : "Fastest route"} · leaving ${clock(hour)}`;
     ui.time.textContent = minutes(chosen.cost);
     ui.meta.textContent = `${km.toFixed(1)} km · ${litres.toFixed(1)} L fuel`;
 
@@ -190,6 +196,7 @@ function run() {
     if (incidents.some(([k]) => k === "flood")) notes.push("Goes around the flooded roads.");
     if (incidents.some(([k]) => k === "roadblock")) notes.push("Avoids the roadblock if a detour is quicker than waiting.");
     if (level >= 0.8 && saved >= 1) notes.push("Uses side roads to skip the worst of the jams.");
+    if (mode === "brt") notes.push("BRT time is on the lane only. Add time for walking to the station and waiting for a bus.");
     if (method === "weighted") notes.push(`Weighted A* may be up to ${Math.round(EPSILON * 100)}% slower than the best route, but searches less.`);
     ui.note.textContent = notes.join(" ");
 
@@ -248,6 +255,13 @@ ui.go.addEventListener("click", () => {
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     card.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
   }
+});
+ui.modeGroup.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-mode]");
+  if (!btn) return;
+  mode = btn.dataset.mode;
+  for (const b of ui.modeGroup.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b === btn));
+  run();
 });
 ui.method.addEventListener("click", (e) => {
   const btn = e.target.closest("button[data-method]");

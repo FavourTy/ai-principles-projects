@@ -4,9 +4,11 @@ export const HOURLY_LEVEL = [
   0, 0, 0, 0, 0.05, 0.35, 0.8, 1, 0.95, 0.75, 0.55, 0.55,
   0.6, 0.6, 0.6, 0.7, 0.85, 1, 1, 0.85, 0.6, 0.35, 0.2, 0.1,
 ];
-const MAIN_FACTOR = [1.7, 2.8];
+const MAIN_FACTOR = [1.2, 2.2];
 const MINOR_FACTOR = [0.8, 1.5];
-const HOTSPOT_FACTOR = [1.4, 2.8];
+const HOTSPOT_FACTOR = [1.0, 2.2];
+// BRT lane: closed to cars and danfos, BRT buses only slowed by stations and crossings
+const BRT_FACTOR = [0.2, 0.5];
 
 const FUEL_L_PER_KM = 0.12;
 const IDLE_L_PER_HOUR = 1.0;
@@ -24,17 +26,20 @@ function mulberry32(seed) {
 
 const uniform = (rnd, lo, hi) => lo + (hi - lo) * rnd();
 
-export function costsAtHour(graph, hour, seed = 0) {
+export function costsAtHour(graph, hour, seed = 0, mode = "car") {
   const level = HOURLY_LEVEL[((hour % 24) + 24) % 24];
   const rnd = mulberry32(seed * 100 + hour + 1);
   const m = graph.baseTime.length;
   const costs = new Float64Array(m);
   for (let e = 0; e < m; e++) {
-    const [lo, hi] = graph.isMain[e] ? MAIN_FACTOR : MINOR_FACTOR;
+    const [lo, hi] = graph.isBusway[e] ? BRT_FACTOR : graph.isMain[e] ? MAIN_FACTOR : MINOR_FACTOR;
     costs[e] = graph.baseTime[e] * (1 + level * uniform(rnd, lo, hi));
   }
   for (let e = 0; e < m; e++) {
-    if (graph.isHotspot[e]) costs[e] *= 1 + level * uniform(rnd, ...HOTSPOT_FACTOR);
+    if (graph.isHotspot[e] && !graph.isBusway[e]) costs[e] *= 1 + level * uniform(rnd, ...HOTSPOT_FACTOR);
+  }
+  if (mode === "car") {
+    for (let e = 0; e < m; e++) if (graph.isBusway[e]) costs[e] = Infinity;
   }
   return costs;
 }

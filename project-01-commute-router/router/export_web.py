@@ -4,7 +4,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from router.delays import MAIN_ROADS, hotspot_edges
+from router.delays import BUSWAY, MAIN_ROADS, hotspot_edges
 from router.graph import STOPS, load_graph
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "web", "data", "graph.json")
@@ -17,11 +17,12 @@ def export(path=OUT):
     hot = hotspot_edges(g)
 
     nodes = [[round(g.nodes[n][0], 6), round(g.nodes[n][1], 6)] for n in ids]
-    # [from, to, length_m, base_time_s, is_main_road, is_hotspot]
+    # [from, to, length_m, base_time_s, is_main_road, is_hotspot, is_busway]
     edges = []
     for u, v, e in g.edges():
         edges.append([index[u], index[v], round(e.length_m, 1), round(e.base_time_s, 2),
-                      1 if e.road_type in MAIN_ROADS else 0, 1 if (u, v) in hot else 0])
+                      1 if e.road_type in MAIN_ROADS else 0, 1 if (u, v) in hot else 0,
+                      1 if e.road_type == BUSWAY else 0])
 
     data = {
         "nodes": nodes,

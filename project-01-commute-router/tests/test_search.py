@@ -117,3 +117,19 @@ def test_costs_at_hour(hour):
 def test_stops_snap_to_nodes():
     g = grid_graph(40, 40, seed=0)
     assert g.stop_node("Ojota") in g.nodes
+
+
+def test_cars_stay_off_busway():
+    g = grid_graph(10, 10, seed=4)
+    lane = [((0, c), (0, c + 1)) for c in range(9)]
+    for u, v in lane:
+        g.adj[u][v].road_type = "busway"
+        g.adj[v][u].road_type = "busway"
+    used = set(lane) | {(v, u) for u, v in lane}
+    for hour in (3, 7):
+        car = costs_at_hour(g, hour, mode="car")
+        assert all(car[k] == math.inf for k in used)
+        r = astar(g, car, (0, 0), (0, 9))
+        assert not (set(zip(r.path, r.path[1:])) & used)
+        brt = costs_at_hour(g, hour, mode="brt")
+        assert all(brt[k] < math.inf for k in used)
