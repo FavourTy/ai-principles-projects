@@ -1,0 +1,22 @@
+[
+ {"id": "C01", "note": "Classic uncomplicated malaria", "patient": {"age": 24, "days": 3, "temp": 38.6, "rdt": "positive", "symptoms": ["chills_sweats", "headache", "muscle_pain"]}, "expect": "treat_malaria"},
+ {"id": "C02", "note": "Fever, no test yet", "patient": {"age": 30, "days": 2, "temp": 38.2, "rdt": "not_done", "symptoms": ["headache"]}, "expect": "test_malaria"},
+ {"id": "C03", "note": "Lassa: bleeding, rats, malaria drugs failed", "patient": {"age": 34, "days": 6, "temp": 38.9, "rdt": "negative", "antimalarial": "no", "symptoms": ["headache", "weakness", "sore_throat", "vomiting", "bleeding", "rats_exposure"]}, "expect": "refer_lassa"},
+ {"id": "C04", "note": "Lassa: nurse who cared for a case", "patient": {"age": 41, "days": 2, "temp": 38.1, "rdt": "negative", "symptoms": ["muscle_pain", "lassa_contact"]}, "expect": "refer_lassa"},
+ {"id": "C05", "note": "Lassa definition met, rats at home", "patient": {"age": 19, "days": 5, "temp": 38.5, "rdt": "negative", "symptoms": ["sore_throat", "abdominal_pain", "rats_exposure"]}, "expect": "refer_lassa"},
+ {"id": "C06", "note": "Severe malaria with fits", "patient": {"age": 3, "days": 2, "temp": 39.4, "rdt": "positive", "symptoms": ["vomiting", "fits"]}, "expect": "refer_severe"},
+ {"id": "C07", "note": "Severe malaria, cannot drink", "patient": {"age": 4, "days": 3, "temp": 39.0, "rdt": "positive", "symptoms": ["cannot_drink", "weakness"]}, "expect": "refer_severe"},
+ {"id": "C08", "note": "Typhoid pattern, RDT negative", "patient": {"age": 27, "days": 7, "temp": 38.4, "rdt": "negative", "symptoms": ["abdominal_pain", "constipation", "headache"]}, "expect": "test_typhoid"},
+ {"id": "C09", "note": "Typhoid pattern, unsafe water, no test", "patient": {"age": 16, "days": 6, "temp": 38.3, "rdt": "not_done", "symptoms": ["abdominal_pain", "diarrhoea", "unsafe_water"]}, "expect": "test_malaria"},
+ {"id": "C10", "note": "Malaria and possible typhoid", "patient": {"age": 35, "days": 6, "temp": 38.5, "rdt": "positive", "symptoms": ["headache", "abdominal_pain", "unsafe_water"]}, "expect": "test_typhoid"},
+ {"id": "C11", "note": "Confused adult, RDT negative, no Lassa link", "patient": {"age": 60, "days": 1, "temp": 38.2, "rdt": "negative", "symptoms": ["confused"]}, "expect": "refer_danger"},
+ {"id": "C12", "note": "Short fever, RDT negative, nothing else", "patient": {"age": 22, "days": 1, "temp": 37.9, "rdt": "negative", "symptoms": ["headache"]}, "expect": "none"},
+ {"id": "C13", "note": "No fever at all", "patient": {"age": 30, "days": 0, "temp": 36.8, "rdt": "not_done", "symptoms": ["headache"]}, "expect": "none"},
+ {"id": "C14", "note": "Lassa definition met but no exposure or failed treatment", "patient": {"age": 28, "days": 4, "temp": 38.6, "rdt": "negative", "symptoms": ["sore_throat", "weakness"]}, "expect": "none"},
+ {"id": "C15", "note": "Rats and vomiting, but fever only 1 day", "patient": {"age": 33, "days": 1, "temp": 38.4, "rdt": "negative", "symptoms": ["vomiting", "rats_exposure"]}, "expect": "none"},
+ {"id": "C16", "note": "Fever 25 days, outside Lassa window", "patient": {"age": 45, "days": 25, "temp": 38.3, "rdt": "negative", "symptoms": ["weakness", "rats_exposure", "abdominal_pain"]}, "expect": "test_typhoid"},
+ {"id": "C17", "note": "Bleeding with rats on day 2", "patient": {"age": 38, "days": 2, "temp": 38.7, "rdt": "negative", "symptoms": ["bleeding", "rats_exposure"]}, "expect": "refer_lassa"},
+ {"id": "C18", "note": "Malaria drugs failed, long fever, stomach signs: Lassa definition wins over typhoid", "patient": {"age": 31, "days": 8, "temp": 38.1, "rdt": "positive", "antimalarial": "no", "symptoms": ["abdominal_pain", "weakness"]}, "expect": "refer_lassa"},
+ {"id": "C19", "note": "Temperature 37.4, 2 days, no test", "patient": {"age": 26, "days": 2, "temp": 37.4, "rdt": "not_done", "symptoms": ["chills_sweats"]}, "expect": "test_malaria"},
+ {"id": "C20", "note": "Exactly 3 days at 38.0 with rats", "patient": {"age": 29, "days": 3, "temp": 38.0, "rdt": "negative", "symptoms": ["diarrhoea", "rats_exposure"]}, "expect": "refer_lassa"}
+]

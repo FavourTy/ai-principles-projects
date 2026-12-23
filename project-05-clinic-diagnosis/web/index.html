@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fever Check: malaria, typhoid or Lassa fever?</title>
+<meta name="description" content="An explainable checklist for health workers at primary health centres. Tick the symptoms and see what is likely, why, and what to do next.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="#00303E" stroke-width="2.4" aria-hidden="true"><circle cx="18" cy="18" r="16"/><path d="M15 9h6v6h6v6h-6v6h-6v-6H9v-6h6z" stroke-linejoin="round"/></svg>Fever Check</a>
+    <nav>
+      <a href="#check" class="active">Check a patient</a>
+      <a href="#how">How it decides</a>
+      <a href="#rules">The rules</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="waves-tl" data-waves="620,300,18"></div>
+  <div class="waves-br" data-waves="380,300,16,flip"></div>
+  <div class="badge float" aria-hidden="true"><svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#00303E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg></div>
+  <div class="hero-inner">
+    <div class="lead a-up d1">For health workers at PHCs</div>
+    <h1 class="a-up d2"><span class="light">Fever, but which one?</span><span class="heavy">Malaria, typhoid or Lassa</span></h1>
+    <p class="a-up d3">Tick the symptoms. See what is likely, why, and what to do next.</p>
+    <div class="kicker a-up d4">What each one needs<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0E7AC0"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="pills">
+      <div class="a-up d5"><div class="pillhead">Malaria</div><b>Test first</b><span>Rapid test (RDT)</span></div>
+      <div class="a-up d6"><div class="pillhead">Typhoid</div><b>Confirm in a lab</b><span>Blood culture</span></div>
+      <div class="a-up d7"><div class="pillhead">Lassa fever</div><b>Refer fast</b><span>Treatment centre</span></div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <div class="grid" id="check">
+      <form class="card form a-up d3" id="form" autocomplete="off">
+        <div class="kicker">Check a patient</div>
+        <div class="examples" id="examples"><span>Try an example:</span></div>
+        <div class="block">
+          <h2>About the patient</h2>
+          <div class="row three" id="numbers"></div>
+        </div>
+        <div class="block">
+          <h2>Symptoms</h2>
+          <div class="sub">General</div>
+          <div class="chips" data-group="general"></div>
+          <div class="sub">Stomach</div>
+          <div class="chips" data-group="stomach"></div>
+        </div>
+        <div class="danger">
+          <div class="title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg>Danger signs</div>
+          <div class="chips" data-group="danger"></div>
+        </div>
+        <div class="block">
+          <h2>Where they have been</h2>
+          <div class="chips" data-group="exposure"></div>
+        </div>
+        <div class="block">
+          <h2>Tests and treatment so far</h2>
+          <div class="row two" id="choices"></div>
+        </div>
+        <button class="btn" type="submit">Check patient</button>
+        <button class="btn ghost" type="button" id="clear">Clear the form</button>
+      </form>
+
+      <div class="side">
+        <section class="card result unclear" id="result" aria-live="polite">
+          <div class="empty">
+            <div class="icon-lg"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0E7AC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+            <b>No patient checked yet</b><br>Fill the form and press Check patient, or try an example.
+          </div>
+        </section>
+        <section class="card decided" id="decided" hidden></section>
+        <p class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A5C68" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></svg>A study tool to help a health worker think. It does not replace a doctor or a lab test.</p>
+      </div>
+    </div>
+
+    <section class="section" id="how">
+      <div class="section-head reveal">
+        <div class="kicker">How it decides</div>
+        <h2><span class="light">No guessing.</span> <span class="heavy">Every answer has a reason.</span></h2>
+        <p>Fever Check is a rule-based expert system. It turns what you tick into facts, applies rules from NCDC and WHO guidance, and plans the safest next steps.</p>
+      </div>
+      <div class="steps3">
+        <div class="card reveal"><div class="n">1</div><h3>Facts</h3><p>Your ticks and numbers become simple facts, like "fever for 3 to 21 days" or "malaria test negative".</p></div>
+        <div class="card reveal"><div class="n">2</div><h3>Rules</h3><p>IF-THEN rules fire one after another (forward chaining) until nothing new can be found. Then it traces back the proof for the answer.</p></div>
+        <div class="card reveal"><div class="n">3</div><h3>Plan</h3><p>A small planner orders the actions, so you put on gloves before you isolate, and give the first dose before transfer.</p></div>
+      </div>
+      <div class="how-grid">
+        <div class="card panel reveal">
+          <h2>For this patient: the rules as they fired</h2>
+          <ol class="trace" id="trace"><li><span></span><span class="arrow">Check a patient to see the rules fire.</span></li></ol>
+          <h2 style="margin-top:8px">The proof behind the answer</h2>
+          <div id="proof" class="note">Nothing yet.</div>
+        </div>
+        <div class="card panel reveal">
+          <h2>The plan, written as PDDL</h2>
+          <p class="note" style="margin:0">The same goals in the planning language used in AI. The planner searches for the shortest safe order of actions.</p>
+          <pre class="code" id="pddl">(define (problem patient) ...)</pre>
+        </div>
+      </div>
+      <div class="card panel reveal" style="margin-top:24px">
+        <h2>What Fever Check knows: the knowledge graph</h2>
+        <div class="legend"><span><i style="background:#AAE3FF"></i>Disease</span><span><i style="background:#E8F6FF;border:1px solid #CFE6F5"></i>Sign or exposure</span><span><i style="background:#FFF0D6"></i>Test</span><span><i style="background:#1E323F"></i>Ticked for this patient</span></div>
+        <div class="graph-wrap" id="graph"></div>
+      </div>
+    </section>
+
+    <section class="section" id="rules">
+      <div class="section-head reveal">
+        <div class="kicker">The rules</div>
+        <h2><span class="light">Written from</span> <span class="heavy">national guidance</span></h2>
+        <p>Every rule in plain words and in logic. Rules that fired for the last patient are shaded blue.</p>
+      </div>
+      <div class="card reveal" style="overflow-x:auto">
+        <table class="rules"><thead><tr><th>Rule</th><th>What it says</th><th>Source</th></tr></thead><tbody id="rule-rows"></tbody></table>
+      </div>
+      <ul class="sources reveal" id="sources"></ul>
+    </section>
+  </div>
+</main>
+
+<footer><b>A study tool.</b> It does not replace a doctor or a lab test. Rules follow NCDC and WHO guidance.</footer>
+
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,906 @@
+{
+  "version": 1,
+  "sources": {
+    "NCDC": "Nigeria Centre for Disease Control, National Guidelines for Lassa Fever Case Management (2018)",
+    "NMEP": "National Malaria Elimination Programme, National Guidelines for Diagnosis and Treatment of Malaria",
+    "WHO-M": "WHO Guidelines for Malaria: test before treat with RDT or microscopy",
+    "WHO-T": "WHO typhoid guidance: blood culture is the reference test, Widal is not recommended"
+  },
+  "inputs": [
+    {
+      "id": "headache",
+      "label": "Headache",
+      "group": "general"
+    },
+    {
+      "id": "weakness",
+      "label": "Weakness",
+      "group": "general"
+    },
+    {
+      "id": "chills_sweats",
+      "label": "Chills and sweating",
+      "group": "general"
+    },
+    {
+      "id": "muscle_pain",
+      "label": "Body or joint pain",
+      "group": "general"
+    },
+    {
+      "id": "sore_throat",
+      "label": "Sore throat",
+      "group": "general"
+    },
+    {
+      "id": "abdominal_pain",
+      "label": "Stomach pain",
+      "group": "stomach"
+    },
+    {
+      "id": "vomiting",
+      "label": "Vomiting",
+      "group": "stomach"
+    },
+    {
+      "id": "diarrhoea",
+      "label": "Diarrhoea",
+      "group": "stomach"
+    },
+    {
+      "id": "constipation",
+      "label": "Constipation",
+      "group": "stomach"
+    },
+    {
+      "id": "bleeding",
+      "label": "Bleeding from gums, nose or skin",
+      "group": "danger"
+    },
+    {
+      "id": "confused",
+      "label": "Confused or very sleepy",
+      "group": "danger"
+    },
+    {
+      "id": "fits",
+      "label": "Fits",
+      "group": "danger"
+    },
+    {
+      "id": "cannot_drink",
+      "label": "Cannot drink or eat",
+      "group": "danger"
+    },
+    {
+      "id": "rats_exposure",
+      "label": "Rats in the house or food",
+      "group": "exposure"
+    },
+    {
+      "id": "lassa_contact",
+      "label": "Cared for someone with Lassa",
+      "group": "exposure"
+    },
+    {
+      "id": "unsafe_water",
+      "label": "Drank unsafe water or street food",
+      "group": "exposure"
+    }
+  ],
+  "numbers": [
+    {
+      "id": "age",
+      "label": "Age",
+      "unit": "years"
+    },
+    {
+      "id": "days",
+      "label": "Days of fever",
+      "unit": "days"
+    },
+    {
+      "id": "temp",
+      "label": "Temperature",
+      "unit": "°C"
+    }
+  ],
+  "choices": [
+    {
+      "id": "rdt",
+      "label": "Malaria test (RDT)",
+      "options": [
+        {
+          "value": "not_done",
+          "label": "Not done",
+          "fact": "rdt_not_done"
+        },
+        {
+          "value": "positive",
+          "label": "Positive",
+          "fact": "rdt_positive"
+        },
+        {
+          "value": "negative",
+          "label": "Negative",
+          "fact": "rdt_negative"
+        }
+      ]
+    },
+    {
+      "id": "antimalarial",
+      "label": "Better after malaria drugs?",
+      "options": [
+        {
+          "value": "not_given",
+          "label": "Not given",
+          "fact": null
+        },
+        {
+          "value": "no",
+          "label": "No, after 3 days",
+          "fact": "no_better_on_antimalarials"
+        },
+        {
+          "value": "yes",
+          "label": "Yes",
+          "fact": null
+        }
+      ]
+    }
+  ],
+  "thresholds": [
+    {
+      "number": "temp",
+      "op": ">=",
+      "value": 37.5,
+      "fact": "temp_raised",
+      "text": "temperature 37.5 °C or more"
+    },
+    {
+      "number": "temp",
+      "op": ">=",
+      "value": 38.0,
+      "fact": "temp_38_plus",
+      "text": "temperature 38 °C or more"
+    },
+    {
+      "number": "days",
+      "op": ">=",
+      "value": 1,
+      "fact": "reported_fever",
+      "text": "fever reported"
+    },
+    {
+      "number": "days",
+      "op": "between",
+      "value": [
+        3,
+        21
+      ],
+      "fact": "fever_3_to_21_days",
+      "text": "fever for 3 to 21 days"
+    },
+    {
+      "number": "days",
+      "op": ">=",
+      "value": 5,
+      "fact": "prolonged_fever",
+      "text": "fever for 5 days or more"
+    },
+    {
+      "number": "age",
+      "op": "<",
+      "value": 5,
+      "fact": "under_five",
+      "text": "child under 5"
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "if": [
+        {
+          "any": [
+            "temp_raised",
+            "reported_fever"
+          ]
+        }
+      ],
+      "then": "fever",
+      "text": "A raised temperature or a reported fever means the patient has fever.",
+      "source": "NMEP"
+    },
+    {
+      "id": "R2",
+      "if": [
+        "fever",
+        "temp_38_plus",
+        "fever_3_to_21_days"
+      ],
+      "then": "lassa_fever_pattern",
+      "text": "Fever of 38 °C or more for 3 to 21 days matches the Lassa fever pattern.",
+      "source": "NCDC"
+    },
+    {
+      "id": "R3",
+      "if": [
+        {
+          "any_graph": [
+            "lassa_fever",
+            "has_sign"
+          ]
+        }
+      ],
+      "then": "lassa_sign",
+      "text": "Vomiting, diarrhoea, sore throat, muscle pain, weakness, bleeding or stomach pain is a Lassa sign.",
+      "source": "NCDC"
+    },
+    {
+      "id": "R4",
+      "if": [
+        "lassa_fever_pattern",
+        "lassa_sign"
+      ],
+      "then": "lassa_definition_met",
+      "text": "The Lassa fever pattern plus a Lassa sign meets the NCDC suspected case definition.",
+      "source": "NCDC"
+    },
+    {
+      "id": "R5",
+      "if": [
+        "lassa_definition_met",
+        {
+          "any": [
+            "rats_exposure",
+            "lassa_contact",
+            "no_better_on_antimalarials"
+          ]
+        }
+      ],
+      "then": "suspected_lassa",
+      "text": "If the definition is met and there is rat exposure, contact with a case, or no response to malaria drugs, suspect Lassa fever.",
+      "source": "NCDC"
+    },
+    {
+      "id": "R6",
+      "if": [
+        "fever",
+        "lassa_contact"
+      ],
+      "then": "suspected_lassa",
+      "text": "Fever after caring for someone with Lassa fever is suspected Lassa fever.",
+      "source": "NCDC"
+    },
+    {
+      "id": "R7",
+      "if": [
+        "fever",
+        "bleeding",
+        "rats_exposure"
+      ],
+      "then": "suspected_lassa",
+      "text": "Fever with unusual bleeding and rat exposure is suspected Lassa fever.",
+      "source": "NCDC"
+    },
+    {
+      "id": "R8",
+      "if": [
+        {
+          "any": [
+            "bleeding",
+            "confused",
+            "fits",
+            "cannot_drink"
+          ]
+        }
+      ],
+      "then": "danger_sign",
+      "text": "Bleeding, confusion, fits or not being able to drink is a danger sign.",
+      "source": "NMEP"
+    },
+    {
+      "id": "R9",
+      "if": [
+        "fever",
+        "rdt_positive"
+      ],
+      "then": "malaria_confirmed",
+      "text": "Fever with a positive malaria test (RDT) confirms malaria.",
+      "source": "WHO-M"
+    },
+    {
+      "id": "R10",
+      "if": [
+        "fever",
+        "rdt_not_done"
+      ],
+      "then": "malaria_test_needed",
+      "text": "Every fever must be tested for malaria before treatment.",
+      "source": "WHO-M"
+    },
+    {
+      "id": "R11",
+      "if": [
+        "rdt_negative"
+      ],
+      "then": "malaria_unlikely",
+      "text": "A negative malaria test makes malaria unlikely. Look for another cause.",
+      "source": "WHO-M"
+    },
+    {
+      "id": "R12",
+      "if": [
+        "malaria_confirmed",
+        "danger_sign"
+      ],
+      "then": "severe_malaria",
+      "text": "Confirmed malaria with a danger sign is severe malaria.",
+      "source": "NMEP"
+    },
+    {
+      "id": "R13",
+      "if": [
+        "fever",
+        "prolonged_fever",
+        {
+          "any_graph": [
+            "typhoid",
+            "has_sign"
+          ]
+        }
+      ],
+      "then": "typhoid_pattern",
+      "text": "Fever for 5 days or more with stomach pain, constipation, diarrhoea, vomiting, headache or weakness matches typhoid.",
+      "source": "WHO-T"
+    },
+    {
+      "id": "R14",
+      "if": [
+        "typhoid_pattern",
+        {
+          "any": [
+            "malaria_unlikely",
+            "no_better_on_antimalarials",
+            "unsafe_water"
+          ]
+        }
+      ],
+      "then": "suspected_typhoid",
+      "text": "The typhoid pattern with a negative malaria test, no response to malaria drugs, or unsafe water is suspected typhoid.",
+      "source": "WHO-T"
+    },
+    {
+      "id": "D1",
+      "if": [
+        "suspected_lassa"
+      ],
+      "then": "refer_lassa",
+      "text": "Suspected Lassa fever: isolate, notify and refer now.",
+      "source": "NCDC"
+    },
+    {
+      "id": "D2",
+      "if": [
+        "severe_malaria"
+      ],
+      "then": "refer_severe",
+      "text": "Severe malaria: give the first dose and refer now.",
+      "source": "NMEP"
+    },
+    {
+      "id": "D3",
+      "if": [
+        "danger_sign"
+      ],
+      "then": "refer_danger",
+      "text": "Any danger sign: refer now.",
+      "source": "NMEP"
+    },
+    {
+      "id": "D4",
+      "if": [
+        "malaria_test_needed"
+      ],
+      "then": "test_malaria",
+      "text": "No malaria test yet: test first.",
+      "source": "WHO-M"
+    },
+    {
+      "id": "D5",
+      "if": [
+        "suspected_typhoid"
+      ],
+      "then": "test_typhoid",
+      "text": "Suspected typhoid: send blood for culture.",
+      "source": "WHO-T"
+    },
+    {
+      "id": "D6",
+      "if": [
+        "malaria_confirmed"
+      ],
+      "then": "treat_malaria",
+      "text": "Confirmed malaria with no danger sign: treat at the clinic.",
+      "source": "WHO-M"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "refer_lassa",
+      "level": "refer",
+      "status": "Refer now",
+      "title": "Suspected Lassa fever",
+      "summary": "This patient meets the suspected case definition. Treat as Lassa fever until a lab says otherwise.",
+      "goals": [
+        "isolated",
+        "dsno_notified",
+        "referred"
+      ]
+    },
+    {
+      "id": "refer_severe",
+      "level": "refer",
+      "status": "Refer now",
+      "title": "Severe malaria",
+      "summary": "Malaria with a danger sign can kill quickly. Give the first dose, then transfer.",
+      "goals": [
+        "prereferral_given",
+        "referred"
+      ]
+    },
+    {
+      "id": "refer_danger",
+      "level": "refer",
+      "status": "Refer now",
+      "title": "Danger sign",
+      "summary": "This patient has a danger sign. They need a hospital today.",
+      "goals": [
+        "referred"
+      ]
+    },
+    {
+      "id": "test_malaria",
+      "level": "test",
+      "status": "Test first",
+      "title": "Malaria test needed",
+      "summary": "Do not treat fever as malaria without a test. Do the RDT, then check again.",
+      "goals": [
+        "rechecked"
+      ]
+    },
+    {
+      "id": "test_typhoid",
+      "level": "test",
+      "status": "Test first",
+      "title": "Possible typhoid",
+      "summary": "The pattern fits typhoid. Confirm with a blood culture before giving antibiotics where you can.",
+      "goals": [
+        "blood_culture_sent",
+        "review_booked"
+      ]
+    },
+    {
+      "id": "treat_malaria",
+      "level": "treat",
+      "status": "Treat at the clinic",
+      "title": "Likely malaria",
+      "summary": "The malaria test is positive and there are no danger signs.",
+      "goals": [
+        "malaria_treated",
+        "review_booked"
+      ]
+    },
+    {
+      "id": "none",
+      "level": "unclear",
+      "status": "No clear answer",
+      "title": "Look for another cause",
+      "summary": "The rules do not point to malaria, typhoid or Lassa fever. Examine the patient again or ask a doctor.",
+      "goals": [
+        "review_booked"
+      ]
+    }
+  ],
+  "level_order": [
+    "refer",
+    "test",
+    "treat",
+    "unclear"
+  ],
+  "likelihood": {
+    "lassa_fever": [
+      [
+        "suspected_lassa",
+        3
+      ],
+      [
+        "lassa_definition_met",
+        2
+      ],
+      [
+        "lassa_sign",
+        1
+      ]
+    ],
+    "malaria": [
+      [
+        "malaria_confirmed",
+        3
+      ],
+      [
+        "malaria_test_needed",
+        2
+      ],
+      [
+        "malaria_unlikely",
+        1
+      ]
+    ],
+    "typhoid": [
+      [
+        "suspected_typhoid",
+        3
+      ],
+      [
+        "typhoid_pattern",
+        2
+      ],
+      [
+        "prolonged_fever",
+        1
+      ]
+    ]
+  },
+  "graph": [
+    [
+      "lassa_fever",
+      "is_a",
+      "viral_haemorrhagic_fever"
+    ],
+    [
+      "viral_haemorrhagic_fever",
+      "is_a",
+      "infectious_disease"
+    ],
+    [
+      "malaria",
+      "is_a",
+      "parasitic_disease"
+    ],
+    [
+      "typhoid",
+      "is_a",
+      "bacterial_disease"
+    ],
+    [
+      "parasitic_disease",
+      "is_a",
+      "infectious_disease"
+    ],
+    [
+      "bacterial_disease",
+      "is_a",
+      "infectious_disease"
+    ],
+    [
+      "lassa_fever",
+      "caused_by",
+      "lassa_virus"
+    ],
+    [
+      "malaria",
+      "caused_by",
+      "plasmodium"
+    ],
+    [
+      "typhoid",
+      "caused_by",
+      "salmonella_typhi"
+    ],
+    [
+      "lassa_fever",
+      "spread_by",
+      "rats_exposure"
+    ],
+    [
+      "lassa_fever",
+      "spread_by",
+      "lassa_contact"
+    ],
+    [
+      "malaria",
+      "spread_by",
+      "mosquito_bite"
+    ],
+    [
+      "typhoid",
+      "spread_by",
+      "unsafe_water"
+    ],
+    [
+      "lassa_fever",
+      "has_sign",
+      "vomiting"
+    ],
+    [
+      "lassa_fever",
+      "has_sign",
+      "diarrhoea"
+    ],
+    [
+      "lassa_fever",
+      "has_sign",
+      "sore_throat"
+    ],
+    [
+      "lassa_fever",
+      "has_sign",
+      "muscle_pain"
+    ],
+    [
+      "lassa_fever",
+      "has_sign",
+      "weakness"
+    ],
+    [
+      "lassa_fever",
+      "has_sign",
+      "bleeding"
+    ],
+    [
+      "lassa_fever",
+      "has_sign",
+      "abdominal_pain"
+    ],
+    [
+      "malaria",
+      "has_sign",
+      "chills_sweats"
+    ],
+    [
+      "malaria",
+      "has_sign",
+      "headache"
+    ],
+    [
+      "malaria",
+      "has_sign",
+      "muscle_pain"
+    ],
+    [
+      "malaria",
+      "has_sign",
+      "vomiting"
+    ],
+    [
+      "typhoid",
+      "has_sign",
+      "abdominal_pain"
+    ],
+    [
+      "typhoid",
+      "has_sign",
+      "constipation"
+    ],
+    [
+      "typhoid",
+      "has_sign",
+      "diarrhoea"
+    ],
+    [
+      "typhoid",
+      "has_sign",
+      "vomiting"
+    ],
+    [
+      "typhoid",
+      "has_sign",
+      "headache"
+    ],
+    [
+      "typhoid",
+      "has_sign",
+      "weakness"
+    ],
+    [
+      "lassa_fever",
+      "confirmed_by",
+      "pcr_test"
+    ],
+    [
+      "malaria",
+      "confirmed_by",
+      "rdt"
+    ],
+    [
+      "malaria",
+      "confirmed_by",
+      "microscopy"
+    ],
+    [
+      "typhoid",
+      "confirmed_by",
+      "blood_culture"
+    ],
+    [
+      "lassa_fever",
+      "treated_at",
+      "lassa_treatment_centre"
+    ],
+    [
+      "malaria",
+      "treated_at",
+      "phc"
+    ],
+    [
+      "typhoid",
+      "treated_at",
+      "phc"
+    ]
+  ],
+  "actions": [
+    {
+      "name": "wear_ppe",
+      "pre": [
+        "at_clinic"
+      ],
+      "add": [
+        "ppe_on"
+      ],
+      "del": [],
+      "text": "Put on gloves and a mask before you touch the patient."
+    },
+    {
+      "name": "isolate_patient",
+      "pre": [
+        "at_clinic",
+        "ppe_on"
+      ],
+      "add": [
+        "isolated"
+      ],
+      "del": [],
+      "text": "Keep the patient apart from others in a holding area."
+    },
+    {
+      "name": "notify_dsno",
+      "pre": [
+        "isolated"
+      ],
+      "add": [
+        "dsno_notified"
+      ],
+      "del": [],
+      "text": "Call the LGA Disease Surveillance and Notification Officer."
+    },
+    {
+      "name": "refer_to_lassa_centre",
+      "pre": [
+        "at_clinic",
+        "dsno_notified"
+      ],
+      "add": [
+        "referred"
+      ],
+      "del": [
+        "at_clinic"
+      ],
+      "text": "Refer to a Lassa treatment centre today. Do not wait for a lab result."
+    },
+    {
+      "name": "give_prereferral_dose",
+      "pre": [
+        "at_clinic"
+      ],
+      "add": [
+        "prereferral_given"
+      ],
+      "del": [],
+      "text": "Give the first dose of artesunate before transfer, as the national guideline says."
+    },
+    {
+      "name": "refer_to_hospital",
+      "pre": [
+        "at_clinic"
+      ],
+      "add": [
+        "referred"
+      ],
+      "del": [
+        "at_clinic"
+      ],
+      "text": "Refer to the general hospital now."
+    },
+    {
+      "name": "do_rdt",
+      "pre": [
+        "at_clinic"
+      ],
+      "add": [
+        "rdt_done"
+      ],
+      "del": [],
+      "text": "Do a malaria rapid test (RDT)."
+    },
+    {
+      "name": "check_again",
+      "pre": [
+        "at_clinic",
+        "rdt_done"
+      ],
+      "add": [
+        "rechecked"
+      ],
+      "del": [],
+      "text": "Enter the test result and check the patient again."
+    },
+    {
+      "name": "send_blood_culture",
+      "pre": [
+        "at_clinic"
+      ],
+      "add": [
+        "blood_culture_sent"
+      ],
+      "del": [],
+      "text": "Take blood for culture. Do not rely on the Widal test."
+    },
+    {
+      "name": "give_act",
+      "pre": [
+        "at_clinic",
+        "rdt_done"
+      ],
+      "add": [
+        "malaria_treated"
+      ],
+      "del": [],
+      "text": "Give an ACT for 3 days, as the national guideline says."
+    },
+    {
+      "name": "book_review",
+      "pre": [
+        "at_clinic"
+      ],
+      "add": [
+        "review_booked"
+      ],
+      "del": [],
+      "text": "Ask them to come back in 3 days, or at once if bleeding, fits or confusion start."
+    }
+  ],
+  "labels": {
+    "fever": "Has fever",
+    "temp_raised": "Temperature 37.5 °C or more",
+    "temp_38_plus": "Temperature 38 °C or more",
+    "reported_fever": "Fever reported",
+    "fever_3_to_21_days": "Fever for 3 to 21 days",
+    "prolonged_fever": "Fever for 5 days or more",
+    "under_five": "Child under 5",
+    "rdt_positive": "Malaria test positive",
+    "rdt_negative": "Malaria test negative",
+    "rdt_not_done": "No malaria test yet",
+    "no_better_on_antimalarials": "No better after malaria drugs",
+    "lassa_fever_pattern": "Lassa fever pattern",
+    "lassa_sign": "A Lassa sign",
+    "lassa_definition_met": "NCDC case definition met",
+    "suspected_lassa": "Suspected Lassa fever",
+    "danger_sign": "Danger sign",
+    "malaria_confirmed": "Malaria confirmed",
+    "malaria_test_needed": "Malaria test needed",
+    "malaria_unlikely": "Malaria unlikely",
+    "severe_malaria": "Severe malaria",
+    "typhoid_pattern": "Typhoid pattern",
+    "suspected_typhoid": "Suspected typhoid",
+    "lassa_fever": "Lassa fever",
+    "malaria": "Malaria",
+    "typhoid": "Typhoid",
+    "refer_lassa": "Refer now: Lassa",
+    "refer_severe": "Refer now: severe malaria",
+    "refer_danger": "Refer now: danger sign",
+    "test_malaria": "Test for malaria",
+    "test_typhoid": "Blood culture for typhoid",
+    "treat_malaria": "Treat malaria"
+  }
+}

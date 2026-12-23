@@ -1,0 +1,21 @@
+case,note,expected,fever_check,presumptive,rules_used,steps,facts_given,facts_known
+C01,Classic uncomplicated malaria,treat_malaria,treat_malaria,treat_malaria,D6 R9 R1,2,8,14
+C02,"Fever, no test yet",test_malaria,test_malaria,treat_malaria,D4 R10 R1,2,5,8
+C03,"Lassa: bleeding, rats, malaria drugs failed",refer_lassa,refer_lassa,treat_malaria,D1 R5 R4 R2 R1 R3,4,13,25
+C04,Lassa: nurse who cared for a case,refer_lassa,refer_lassa,treat_malaria,D1 R6 R1,4,6,11
+C05,"Lassa definition met, rats at home",refer_lassa,refer_lassa,treat_malaria,D1 R5 R4 R2 R1 R3,4,9,19
+C06,Severe malaria with fits,refer_severe,refer_severe,treat_malaria,D2 R12 R9 R1 R8,2,7,15
+C07,"Severe malaria, cannot drink",refer_severe,refer_severe,treat_malaria,D2 R12 R9 R1 R8,2,8,18
+C08,"Typhoid pattern, RDT negative",test_typhoid,test_typhoid,treat_malaria,D5 R14 R13 R1 R11,2,9,17
+C09,"Typhoid pattern, unsafe water, no test",test_malaria,test_malaria,treat_malaria,D4 R10 R1,4,9,18
+C10,Malaria and possible typhoid,test_typhoid,test_typhoid,treat_malaria,D5 R14 R13 R1,3,9,18
+C11,"Confused adult, RDT negative, no Lassa link",refer_danger,refer_danger,treat_malaria,D3 R8,1,5,9
+C12,"Short fever, RDT negative, nothing else",none,none,treat_malaria,,1,4,6
+C13,No fever at all,none,none,none,,1,2,2
+C14,Lassa definition met but no exposure or failed treatment,none,none,treat_malaria,,1,7,12
+C15,"Rats and vomiting, but fever only 1 day",none,none,treat_malaria,,1,6,9
+C16,"Fever 25 days, outside Lassa window",test_typhoid,test_typhoid,treat_malaria,D5 R14 R13 R1 R11,2,8,14
+C17,Bleeding with rats on day 2,refer_lassa,refer_lassa,treat_malaria,D1 R7 R1,4,6,13
+C18,"Malaria drugs failed, long fever, stomach signs: Lassa definition wins over typhoid",refer_lassa,refer_lassa,treat_malaria,D1 R5 R4 R2 R1 R3,4,9,20
+C19,"Temperature 37.4, 2 days, no test",test_malaria,test_malaria,treat_malaria,D4 R10 R1,2,3,6
+C20,Exactly 3 days at 38.0 with rats,refer_lassa,refer_lassa,treat_malaria,D1 R5 R4 R2 R1 R3,4,7,14
