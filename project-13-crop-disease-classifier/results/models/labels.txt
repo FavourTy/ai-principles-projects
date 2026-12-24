@@ -1,0 +1,9 @@
+cassava_mosaic
+cassava_brown_streak
+cassava_bacterial_blight
+cassava_green_mottle
+cassava_healthy
+maize_fall_armyworm
+maize_blight
+maize_gray_spot
+maize_healthy

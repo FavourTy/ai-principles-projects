@@ -1,0 +1,8 @@
+condition,accuracy,macro_f1
+clean,81.3,82.5
+blur,72.4,68.5
+dark,70.5,72.7
+bright,76.4,78.2
+jpeg,66.8,66.3
+noise,50.1,55.0
+rotate,80.1,81.2

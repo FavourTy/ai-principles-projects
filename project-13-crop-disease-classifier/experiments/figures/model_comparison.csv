@@ -1,0 +1,4 @@
+model,params,accuracy,macro_f1,cmd_recall,faw_recall,crop_accuracy,train_minutes
+MobileNetV3-Small,944313,81.3,82.5,94.7,96.2,100.0,28.8
+MobileNetV2,2269513,81.2,82.2,93.6,89.9,100.0,20.8
+Small CNN,844585,50.3,36.0,98.5,38.0,95.7,20.7

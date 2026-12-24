@@ -1,0 +1,36 @@
+name: okoscan
+description: Check cassava and maize leaves for disease and fall armyworm, offline.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  tflite_flutter: ^0.11.0
+  image_picker: ^1.1.2
+  image: ^4.2.0
+  shared_preferences: ^2.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/okoscan.tflite
+    - assets/labels.txt
+    - assets/advice.json
+    - assets/metrics.json
+    - assets/samples/
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/icon.png
+  min_sdk_android: 26

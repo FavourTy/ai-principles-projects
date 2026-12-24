@@ -1,0 +1,10 @@
+class,train,val,test,total
+cassava_mosaic,2658,887,886,4431
+cassava_brown_streak,1443,482,481,2406
+cassava_bacterial_blight,466,156,155,777
+cassava_green_mottle,773,258,258,1289
+cassava_healthy,316,106,105,527
+maize_fall_armyworm,367,79,79,525
+maize_blight,342,73,74,489
+maize_gray_spot,388,83,84,555
+maize_healthy,298,64,65,427

@@ -1,0 +1,594 @@
+{
+ "mobilenet_v3_small": {
+  "train_minutes": 28.8,
+  "params": 944313,
+  "accuracy": 0.8134,
+  "macro_f1": 0.8253,
+  "crop_accuracy": 0.9995,
+  "cassava_mosaic": {
+   "precision": 0.857,
+   "recall": 0.947,
+   "support": 886
+  },
+  "maize_fall_armyworm": {
+   "precision": 0.9383,
+   "recall": 0.962,
+   "support": 79
+  },
+  "per_class": {
+   "cassava_mosaic": {
+    "precision": 0.857,
+    "recall": 0.947,
+    "f1-score": 0.8997,
+    "support": 886.0
+   },
+   "cassava_brown_streak": {
+    "precision": 0.9373,
+    "recall": 0.5593,
+    "f1-score": 0.7005,
+    "support": 481.0
+   },
+   "cassava_bacterial_blight": {
+    "precision": 0.4737,
+    "recall": 0.6968,
+    "f1-score": 0.564,
+    "support": 155.0
+   },
+   "cassava_green_mottle": {
+    "precision": 0.8318,
+    "recall": 0.6899,
+    "f1-score": 0.7542,
+    "support": 258.0
+   },
+   "cassava_healthy": {
+    "precision": 0.5455,
+    "recall": 0.9143,
+    "f1-score": 0.6833,
+    "support": 105.0
+   },
+   "maize_fall_armyworm": {
+    "precision": 0.9383,
+    "recall": 0.962,
+    "f1-score": 0.95,
+    "support": 79.0
+   },
+   "maize_blight": {
+    "precision": 0.8961,
+    "recall": 0.9324,
+    "f1-score": 0.9139,
+    "support": 74.0
+   },
+   "maize_gray_spot": {
+    "precision": 0.9877,
+    "recall": 0.9524,
+    "f1-score": 0.9697,
+    "support": 84.0
+   },
+   "maize_healthy": {
+    "precision": 1.0,
+    "recall": 0.9846,
+    "f1-score": 0.9922,
+    "support": 65.0
+   }
+  },
+  "confusion": [
+   [
+    839,
+    6,
+    5,
+    14,
+    22,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    71,
+    269,
+    94,
+    15,
+    31,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    15,
+    6,
+    108,
+    7,
+    19,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    51,
+    4,
+    17,
+    178,
+    8,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    2,
+    4,
+    0,
+    96,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    76,
+    3,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    69,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    80,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    64
+   ]
+  ]
+ },
+ "mobilenet_v2": {
+  "train_minutes": 20.8,
+  "params": 2269513,
+  "accuracy": 0.8116,
+  "macro_f1": 0.8218,
+  "crop_accuracy": 1.0,
+  "cassava_mosaic": {
+   "precision": 0.8208,
+   "recall": 0.9357,
+   "support": 886
+  },
+  "maize_fall_armyworm": {
+   "precision": 0.9103,
+   "recall": 0.8987,
+   "support": 79
+  },
+  "per_class": {
+   "cassava_mosaic": {
+    "precision": 0.8208,
+    "recall": 0.9357,
+    "f1-score": 0.8745,
+    "support": 886.0
+   },
+   "cassava_brown_streak": {
+    "precision": 0.8411,
+    "recall": 0.6383,
+    "f1-score": 0.7258,
+    "support": 481.0
+   },
+   "cassava_bacterial_blight": {
+    "precision": 0.5393,
+    "recall": 0.6194,
+    "f1-score": 0.5766,
+    "support": 155.0
+   },
+   "cassava_green_mottle": {
+    "precision": 0.7875,
+    "recall": 0.7326,
+    "f1-score": 0.759,
+    "support": 258.0
+   },
+   "cassava_healthy": {
+    "precision": 0.8043,
+    "recall": 0.7048,
+    "f1-score": 0.7513,
+    "support": 105.0
+   },
+   "maize_fall_armyworm": {
+    "precision": 0.9103,
+    "recall": 0.8987,
+    "f1-score": 0.9045,
+    "support": 79.0
+   },
+   "maize_blight": {
+    "precision": 0.875,
+    "recall": 0.8514,
+    "f1-score": 0.863,
+    "support": 74.0
+   },
+   "maize_gray_spot": {
+    "precision": 0.9535,
+    "recall": 0.9762,
+    "f1-score": 0.9647,
+    "support": 84.0
+   },
+   "maize_healthy": {
+    "precision": 0.9697,
+    "recall": 0.9846,
+    "f1-score": 0.9771,
+    "support": 65.0
+   }
+  },
+  "confusion": [
+   [
+    829,
+    16,
+    4,
+    30,
+    7,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    99,
+    307,
+    57,
+    16,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    19,
+    26,
+    96,
+    5,
+    9,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    53,
+    7,
+    9,
+    189,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    10,
+    9,
+    12,
+    0,
+    74,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    71,
+    8,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    63,
+    3,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    82,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    64
+   ]
+  ]
+ },
+ "small_cnn": {
+  "train_minutes": 20.7,
+  "params": 844585,
+  "accuracy": 0.5034,
+  "macro_f1": 0.3601,
+  "crop_accuracy": 0.9566,
+  "cassava_mosaic": {
+   "precision": 0.5144,
+   "recall": 0.9853,
+   "support": 886
+  },
+  "maize_fall_armyworm": {
+   "precision": 0.8333,
+   "recall": 0.3797,
+   "support": 79
+  },
+  "per_class": {
+   "cassava_mosaic": {
+    "precision": 0.5144,
+    "recall": 0.9853,
+    "f1-score": 0.676,
+    "support": 886.0
+   },
+   "cassava_brown_streak": {
+    "precision": 0.5,
+    "recall": 0.0021,
+    "f1-score": 0.0041,
+    "support": 481.0
+   },
+   "cassava_bacterial_blight": {
+    "precision": 0.4048,
+    "recall": 0.1097,
+    "f1-score": 0.1726,
+    "support": 155.0
+   },
+   "cassava_green_mottle": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 258.0
+   },
+   "cassava_healthy": {
+    "precision": 0.2453,
+    "recall": 0.1238,
+    "f1-score": 0.1646,
+    "support": 105.0
+   },
+   "maize_fall_armyworm": {
+    "precision": 0.8333,
+    "recall": 0.3797,
+    "f1-score": 0.5217,
+    "support": 79.0
+   },
+   "maize_blight": {
+    "precision": 0.4301,
+    "recall": 0.5405,
+    "f1-score": 0.479,
+    "support": 74.0
+   },
+   "maize_gray_spot": {
+    "precision": 0.5252,
+    "recall": 0.869,
+    "f1-score": 0.6547,
+    "support": 84.0
+   },
+   "maize_healthy": {
+    "precision": 0.432,
+    "recall": 0.8308,
+    "f1-score": 0.5684,
+    "support": 65.0
+   }
+  },
+  "confusion": [
+   [
+    873,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    7,
+    2
+   ],
+   [
+    415,
+    1,
+    18,
+    0,
+    17,
+    1,
+    9,
+    12,
+    8
+   ],
+   [
+    106,
+    0,
+    17,
+    0,
+    12,
+    0,
+    0,
+    15,
+    5
+   ],
+   [
+    232,
+    1,
+    3,
+    0,
+    7,
+    0,
+    1,
+    9,
+    5
+   ],
+   [
+    69,
+    0,
+    4,
+    0,
+    13,
+    0,
+    3,
+    8,
+    8
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    30,
+    32,
+    0,
+    16
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    40,
+    12,
+    17
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    73,
+    10
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    3,
+    54
+   ]
+  ]
+ },
+ "tflite": {
+  "fp32": {
+   "size_kb": 3685,
+   "accuracy": 0.8134,
+   "macro_f1": 0.8253,
+   "ms_per_image_1_thread": 2.7,
+   "method": "fp32"
+  },
+  "fp16": {
+   "size_kb": 1910,
+   "accuracy": 0.8125,
+   "macro_f1": 0.8244,
+   "ms_per_image_1_thread": 2.8,
+   "method": "fp16"
+  },
+  "int8": {
+   "size_kb": 1109,
+   "accuracy": 0.8002,
+   "macro_f1": 0.8117,
+   "ms_per_image_1_thread": 6.0,
+   "method": "8-bit weights (dynamic range)"
+  }
+ },
+ "robustness": {
+  "clean": {
+   "accuracy": 0.8134,
+   "macro_f1": 0.8253
+  },
+  "blur": {
+   "accuracy": 0.7238,
+   "macro_f1": 0.6848
+  },
+  "dark": {
+   "accuracy": 0.7046,
+   "macro_f1": 0.7271
+  },
+  "bright": {
+   "accuracy": 0.7645,
+   "macro_f1": 0.7818
+  },
+  "jpeg": {
+   "accuracy": 0.668,
+   "macro_f1": 0.6635
+  },
+  "noise": {
+   "accuracy": 0.5011,
+   "macro_f1": 0.5502
+  },
+  "rotate": {
+   "accuracy": 0.8011,
+   "macro_f1": 0.8121
+  }
+ },
+ "classes": [
+  "cassava_mosaic",
+  "cassava_brown_streak",
+  "cassava_bacterial_blight",
+  "cassava_green_mottle",
+  "cassava_healthy",
+  "maize_fall_armyworm",
+  "maize_blight",
+  "maize_gray_spot",
+  "maize_healthy"
+ ],
+ "main": "mobilenet_v3_small",
+ "env": {
+  "tensorflow": "2.22.0",
+  "keras": "3.15.1",
+  "gpu": "[PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]"
+ }
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OkoScan: check cassava and maize leaves</title>
+<meta name="description" content="Take a photo of a cassava or maize leaf to check for cassava mosaic disease, fall armyworm and other problems. Works offline on your phone.">
+<meta name="theme-color" content="#1f4d2c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.svg" alt="" width="32" height="32"><b>OkoScan</b></a>
+    <div class="tools">
+      <span class="pill" id="net" data-t="offlineReady"></span>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="pcm" aria-pressed="false">Pidgin</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="grid">
+    <div class="card scan">
+      <h1 data-t="title"></h1>
+      <p class="lead" data-t="lead"></p>
+      <div class="lbl" data-t="whichCrop"></div>
+      <div class="seg" role="group" aria-label="Crop" id="crop">
+        <button type="button" data-crop="cassava" aria-pressed="false"><img src="assets/cassava.svg" alt=""><span data-t="cassava"></span></button>
+        <button type="button" data-crop="maize" aria-pressed="false"><img src="assets/maize.svg" alt=""><span data-t="maize"></span></button>
+        <button type="button" data-crop="any" aria-pressed="true"><span class="q">?</span><span data-t="notSure"></span></button>
+      </div>
+      <div class="actions">
+        <label class="btn big"><input type="file" accept="image/*" capture="environment" id="camera" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-t="takePhoto"></span></label>
+        <label class="btn big ghost"><input type="file" accept="image/*" id="gallery" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 16 5-5 4 4 2-2 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-t="choosePhoto"></span></label>
+      </div>
+      <ul class="tips">
+        <li data-t="tip1"></li><li data-t="tip2"></li><li data-t="tip3"></li>
+      </ul>
+      <div class="lbl" data-t="tryExample"></div>
+      <div class="examples" id="examples"></div>
+    </div>
+
+    <div class="card result" id="result" aria-live="polite">
+      <div class="empty" id="empty">
+        <img src="assets/leaf-scan.svg" alt="" width="120" height="120">
+        <p data-t="emptyText"></p>
+      </div>
+      <div id="out" hidden>
+        <div class="photo"><canvas id="view" width="320" height="320"></canvas><div class="scanline" id="scanline"></div></div>
+        <div class="warn" id="warn" hidden></div>
+        <div class="verdict" id="verdict"></div>
+        <div class="conf"><div class="row"><span data-t="sure"></span><b id="confv"></b></div><div class="track"><i id="confbar"></i></div></div>
+        <div class="others" id="others"></div>
+        <div class="advice" id="advice"></div>
+        <p class="small" data-t="disclaimer"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card history" id="history-box" hidden>
+    <div class="row"><h2 data-t="history"></h2><button type="button" class="link" id="clear" data-t="clear"></button></div>
+    <div class="hist" id="history"></div>
+  </section>
+
+  <section class="section" id="how">
+    <h2 data-t="howTitle"></h2>
+    <div class="steps">
+      <div class="step"><span>1</span><b data-t="s1t"></b><p data-t="s1"></p></div>
+      <div class="step"><span>2</span><b data-t="s2t"></b><p data-t="s2"></p></div>
+      <div class="step"><span>3</span><b data-t="s3t"></b><p data-t="s3"></p></div>
+      <div class="step"><span>4</span><b data-t="s4t"></b><p data-t="s4"></p></div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="figs">
+      <figure class="card"><img src="data/gradcam.png" alt="Heat maps showing where the model looks on example leaves" loading="lazy"><figcaption data-t="gradcap"></figcaption></figure>
+      <figure class="card"><img src="data/confusion.png" alt="Confusion matrix on the test photos" loading="lazy"><figcaption data-t="confcap"></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 data-t="sourcesTitle"></h2>
+    <ul class="sources">
+      <li data-t="src1"></li><li data-t="src2"></li><li data-t="src3"></li><li data-t="src4"></li>
+    </ul>
+  </section>
+</main>
+<footer><div class="wrap" data-t="footer"></div></footer>
+
+<script src="vendor/tf.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/quality.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

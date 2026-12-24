@@ -1,0 +1,278 @@
+{
+ "classes": [
+  "cassava_mosaic",
+  "cassava_brown_streak",
+  "cassava_bacterial_blight",
+  "cassava_green_mottle",
+  "cassava_healthy",
+  "maize_fall_armyworm",
+  "maize_blight",
+  "maize_gray_spot",
+  "maize_healthy"
+ ],
+ "advice": {
+  "cassava_mosaic": {
+   "crop": "cassava",
+   "kind": "disease",
+   "short": "CMD",
+   "en": {
+    "name": "Cassava mosaic disease",
+    "what": "A virus spread by whiteflies and by planting cuttings from sick plants. Leaves turn yellow and green in patches, twist and stay small. Roots stay small too.",
+    "now": [
+     "Pull out badly affected young plants and burn or bury them.",
+     "Do not take stems from this plant for planting.",
+     "Check nearby plants for the same signs."
+    ],
+    "prevent": [
+     "Plant clean stems from a trusted source or improved varieties that resist CMD.",
+     "Keep weeds down so whiteflies have fewer places to hide."
+    ]
+   },
+   "pcm": {
+    "name": "Cassava mosaic disease",
+    "what": "Na virus. Whitefly dey carry am, and if you plant stick from sick cassava, e go spread. Leaf go get yellow and green patch, e go squeeze and e no go grow well. The tuber go small.",
+    "now": [
+     "Pull the young plant wey bad well well comot, burn am or bury am.",
+     "No cut stick from this plant to plant again.",
+     "Check the plant dem wey dey near am."
+    ],
+    "prevent": [
+     "Plant clean stick from person wey you trust, or improved cassava wey CMD no dey catch.",
+     "Clear weed so whitefly no go get where to hide."
+    ]
+   }
+  },
+  "cassava_brown_streak": {
+   "crop": "cassava",
+   "kind": "alert",
+   "short": "CBSD",
+   "en": {
+    "name": "Possible cassava brown streak disease",
+    "what": "A virus that rots the roots. It is serious in East Africa but has not been confirmed in Nigeria. A photo alone cannot confirm it, and it is easy to confuse with other problems.",
+    "now": [
+     "Do not move stems or roots from this farm.",
+     "Report it to your extension officer, NAQS or IITA so they can test it.",
+     "Take another clear photo of a different leaf to check."
+    ],
+    "prevent": [
+     "Only plant stems from certified sources.",
+     "Never bring cuttings from other countries."
+    ]
+   },
+   "pcm": {
+    "name": "E fit be cassava brown streak disease",
+    "what": "Na virus wey dey rot the tuber. E dey worry East Africa well well, but dem never confirm am for Nigeria. Picture alone no fit confirm am, and e fit look like other wahala.",
+    "now": [
+     "No carry stick or tuber comot from this farm.",
+     "Tell your extension officer, NAQS or IITA make dem test am.",
+     "Snap another leaf wey clear well to check again."
+    ],
+    "prevent": [
+     "Plant only stick wey get certificate.",
+     "No ever bring cassava stick from another country."
+    ]
+   }
+  },
+  "cassava_bacterial_blight": {
+   "crop": "cassava",
+   "kind": "disease",
+   "short": "CBB",
+   "en": {
+    "name": "Cassava bacterial blight",
+    "what": "A bacterial disease. Leaves get wet-looking angular spots, then wilt and dry. It spreads with rain splash, tools and infected stems.",
+    "now": [
+     "Cut off and burn badly affected shoots.",
+     "Clean your cutlass after working on sick plants.",
+     "Avoid working in the farm when the leaves are wet."
+    ],
+    "prevent": [
+     "Plant clean stems from healthy fields.",
+     "Rotate with other crops and remove old cassava debris."
+    ]
+   },
+   "pcm": {
+    "name": "Cassava bacterial blight",
+    "what": "Na bacteria disease. Leaf go get spot wey be like say water touch am, then e go wither and dry. Rain, cutlass and sick stick dey spread am.",
+    "now": [
+     "Cut the part wey bad well well, burn am.",
+     "Wash your cutlass after you work for sick plant.",
+     "No enter farm when leaf still wet."
+    ],
+    "prevent": [
+     "Plant clean stick from healthy farm.",
+     "Change crop for the land sometimes, and clear old cassava leftover."
+    ]
+   }
+  },
+  "cassava_green_mottle": {
+   "crop": "cassava",
+   "kind": "disease",
+   "short": "CGM",
+   "en": {
+    "name": "Cassava green mottle",
+    "what": "A virus disease. Young leaves get small yellow-green speckles and blotches, and may be twisted at the edges. It can look like mite damage.",
+    "now": [
+     "Mark the plant and check it again in a week.",
+     "Do not take stems from this plant for planting."
+    ],
+    "prevent": [
+     "Plant clean stems from a trusted source.",
+     "Ask your extension officer if you see it on many plants."
+    ]
+   },
+   "pcm": {
+    "name": "Cassava green mottle",
+    "what": "Na virus disease. Young leaf go get small yellow and green dot dot and patch, the side fit squeeze. E fit look like mite damage.",
+    "now": [
+     "Mark the plant, check am again after one week.",
+     "No cut stick from this plant to plant again."
+    ],
+    "prevent": [
+     "Plant clean stick from person wey you trust.",
+     "If you see am for plenty plant, tell your extension officer."
+    ]
+   }
+  },
+  "cassava_healthy": {
+   "crop": "cassava",
+   "kind": "healthy",
+   "short": "Cassava OK",
+   "en": {
+    "name": "Healthy cassava leaf",
+    "what": "No sign of the diseases this app knows.",
+    "now": [
+     "Keep checking a few plants every week."
+    ],
+    "prevent": [
+     "Keep using clean stems and keep the farm weeded."
+    ]
+   },
+   "pcm": {
+    "name": "Cassava leaf dey okay",
+    "what": "We no see any sign of the disease wey this app sabi.",
+    "now": [
+     "Dey check some plant every week."
+    ],
+    "prevent": [
+     "Continue to plant clean stick and clear weed."
+    ]
+   }
+  },
+  "maize_fall_armyworm": {
+   "crop": "maize",
+   "kind": "pest",
+   "short": "FAW",
+   "en": {
+    "name": "Fall armyworm damage",
+    "what": "A caterpillar that eats maize leaves and hides deep inside the funnel (whorl). You see ragged holes, windows in the leaves and sawdust-like droppings.",
+    "now": [
+     "Look inside the whorl and crush any caterpillars you find.",
+     "Walk the farm in a W shape and check 10 plants at 5 points. If many plants are hit, ask your extension officer what to spray.",
+     "Spray early in the morning or evening, into the whorl, and only with an approved product."
+    ],
+    "prevent": [
+     "Plant early and at the same time as your neighbours.",
+     "Intercrop maize with beans or other legumes, or use push-pull where it is available.",
+     "Check the farm every week from when the maize comes up."
+    ]
+   },
+   "pcm": {
+    "name": "Fall armyworm don chop am",
+    "what": "Na caterpillar wey dey chop maize leaf and hide inside the maize head (whorl). You go see hole for leaf and dirt wey be like sawdust.",
+    "now": [
+     "Look inside the whorl, crush any caterpillar wey you see.",
+     "Waka the farm like W, check 10 plant for 5 places. If plenty plant don get am, ask extension officer wetin to spray.",
+     "Spray early morning or evening, inside the whorl, only with chemical wey government approve."
+    ],
+    "prevent": [
+     "Plant early, the same time with your neighbour.",
+     "Plant beans or other legume with the maize, or use push-pull if e dey your area.",
+     "Check the farm every week from when maize comot."
+    ]
+   }
+  },
+  "maize_blight": {
+   "crop": "maize",
+   "kind": "disease",
+   "short": "Blight",
+   "en": {
+    "name": "Maize leaf blight",
+    "what": "A fungus that makes long grey-green to tan cigar-shaped spots on the leaves. It spreads in warm, wet weather.",
+    "now": [
+     "Remove the worst affected lower leaves.",
+     "If it spreads before tasselling, ask your extension officer about a fungicide."
+    ],
+    "prevent": [
+     "Plant resistant varieties.",
+     "Rotate maize with other crops and bury or burn old maize stalks."
+    ]
+   },
+   "pcm": {
+    "name": "Maize leaf blight",
+    "what": "Na fungus wey dey make long spot for leaf, e be like cigar, colour grey to brown. E dey spread when weather hot and wet.",
+    "now": [
+     "Remove the down leaf dem wey bad pass.",
+     "If e spread before maize tassel, ask extension officer about fungicide."
+    ],
+    "prevent": [
+     "Plant maize wey fit resist am.",
+     "Change crop for the land, bury or burn old maize stalk."
+    ]
+   }
+  },
+  "maize_gray_spot": {
+   "crop": "maize",
+   "kind": "disease",
+   "short": "Gray spot",
+   "en": {
+    "name": "Gray leaf spot",
+    "what": "A fungus that makes narrow, rectangular grey to tan spots between the leaf veins. It is worse where maize is planted on the same land every year.",
+    "now": [
+     "Remove badly affected leaves if only a few plants have it.",
+     "Ask your extension officer before you spray."
+    ],
+    "prevent": [
+     "Rotate with other crops.",
+     "Plant resistant varieties and do not plant too close."
+    ]
+   },
+   "pcm": {
+    "name": "Gray leaf spot",
+    "what": "Na fungus wey dey make thin long spot wey be like box, colour grey to brown, between the leaf line. E dey worse where person dey plant maize for the same land every year.",
+    "now": [
+     "If na only few plant get am, remove the leaf wey bad.",
+     "Ask extension officer before you spray anything."
+    ],
+    "prevent": [
+     "Change crop for the land.",
+     "Plant maize wey fit resist am, no plant too close."
+    ]
+   }
+  },
+  "maize_healthy": {
+   "crop": "maize",
+   "kind": "healthy",
+   "short": "Maize OK",
+   "en": {
+    "name": "Healthy maize leaf",
+    "what": "No sign of the pests or diseases this app knows.",
+    "now": [
+     "Keep checking the whorls every week for fall armyworm."
+    ],
+    "prevent": [
+     "Weed early and keep checking."
+    ]
+   },
+   "pcm": {
+    "name": "Maize leaf dey okay",
+    "what": "We no see any sign of the pest or disease wey this app sabi.",
+    "now": [
+     "Dey check inside the whorl every week for fall armyworm."
+    ],
+    "prevent": [
+     "Clear weed early and dey check."
+    ]
+   }
+  }
+ }
+}
