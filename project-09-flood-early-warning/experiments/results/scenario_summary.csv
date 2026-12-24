@@ -1,0 +1,6 @@
+scenario,n_reported,n_others,mean_risk_reported,mean_risk_others,pair_order,top_k_caught,wards_high_or_severe
+"Oyan Dam release, Oct 2024",4,8,77.5,30.5,1.0,4/4,4
+"10-hour downpour, Jul 2025",7,5,61.2,64.6,0.17,3/7,12
+"Lagos floods, 1 Jul 2026",6,6,63.1,62.2,0.42,3/6,12
+"Akure downpour, Jun 2023",3,6,86.1,60.9,1.0,3/3,9
+"Dry day, Lagos",0,12,,9.6,,,0

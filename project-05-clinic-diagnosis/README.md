@@ -22,7 +22,7 @@ When several outcomes fire, the safest wins: refer, then test, then treat.
 
 | Code | Source |
 |------|--------|
-| NCDC | Nigeria Centre for Disease Control, National Guidelines for Lassa Fever Case Management (2018): suspected case is fever of 38 °C or more for 3 to 21 days with vomiting, diarrhoea, sore throat, muscle pain, weakness, abnormal bleeding or stomach pain; notify the LGA DSNO |
+| NCDC | Nigeria Centre for Disease Control, National Guidelines for Lassa Fever Case Management (2018): suspected case is fever of 38 °C or more for 3 to 21 days with vomiting, diarrhoea, sore throat, muscle pain, weakness, abnormal bleeding or stomach pain, and the LGA DSNO must be notified |
 | NMEP | National Malaria Elimination Programme treatment guidelines: danger signs, severe malaria, pre-referral treatment |
 | WHO-M | WHO malaria guidelines: confirm every suspected case with RDT or microscopy before treatment |
 | WHO-T | WHO typhoid guidance: blood culture is the reference test, the Widal test is not recommended |
@@ -33,6 +33,7 @@ When several outcomes fire, the safest wins: refer, then test, then treat.
 pip install -r requirements.txt
 pytest -v
 python experiments/run_cases.py
+python experiments/synthetic.py
 python -m fevercheck --days 6 --temp 38.9 --rdt negative --antimalarial no vomiting bleeding rats_exposure
 python -m fevercheck --pddl
 ```
@@ -44,7 +45,9 @@ python -m fevercheck --pddl
 | Fever Check | 20 / 20 | 9 / 9 |
 | Treat every fever as malaria | 2 / 20 | 0 / 9 |
 
-The expected outcomes were written from the guidelines, not from real patient records, so this shows that the rules do what the guidelines say. It is not a clinical accuracy figure.
+`synthetic.py` runs 1,000 random patients to check that forward and backward chaining always agree, to time the engine, and to see how many extra Lassa referrals there would be if the exposure condition in rule R5 were dropped (477 instead of 329).
+
+The expected outcomes in `cases.json` were written from the guidelines, not from real patient records, so this shows that the rules do what the guidelines say. It is not a clinical accuracy figure.
 
 ## Website
 
@@ -73,6 +76,7 @@ fevercheck/
 experiments/
   cases.json       20 test patients
   run_cases.py
+  synthetic.py     1,000 random patients, timing, rule ablation
 tests/
   test_fevercheck.py
   parity.js        runs the website engine for the parity test

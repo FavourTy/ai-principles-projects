@@ -1,0 +1,4 @@
+pytest
+matplotlib
+# optional, only for the cross-check test
+pgmpy

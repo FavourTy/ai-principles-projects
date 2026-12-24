@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flood Watch: ward flood risk for Lagos and Akure</title>
+<meta name="description" content="Chance of flooding in each ward in the next 24 hours, from rainfall, blocked drains, soil wetness and river levels, with the reason behind every number.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b5fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg><b>Flood Watch</b><span class="hint" id="brand-city">Lagos</span></a>
+    <nav>
+      <a href="#top" class="on">Risk map</a>
+      <a href="#how">How it works</a>
+      <a href="#report">Report a blocked drain</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Flood risk by ward, today</h1>
+        <p>Chance of flooding in the next 24 hours, from rainfall, blocked drains, soil wetness and river levels.</p>
+        <div class="legend"><span class="badge b-Low">Under 25% Low</span><span class="badge b-Moderate">25 to 50% Moderate</span><span class="badge b-High">50 to 75% High</span><span class="badge b-Severe">Over 75% Severe</span></div>
+      </div>
+      <div class="cities" role="group" aria-label="City">
+        <button type="button" data-city="lagos" aria-pressed="true">Lagos</button>
+        <button type="button" data-city="akure" aria-pressed="false">Akure</button>
+      </div>
+    </div>
+
+    <div class="alert" id="alert" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a50e0e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg><div id="alert-text"></div></div>
+
+    <div class="layout">
+      <section class="card side" aria-label="Today's conditions">
+        <h2>Today's conditions</h2>
+        <div class="ctl">
+          <div class="row"><label class="lbl" for="rain">Rainfall, last 24 hours</label><output id="rain-out" for="rain"></output></div>
+          <input id="rain" type="range" min="0" max="150" step="5" value="85">
+          <span class="hint" id="rain-band"></span>
+        </div>
+        <div class="ctl">
+          <label class="lbl" for="soil">Soil before today</label>
+          <select id="soil">
+            <option value="0">Dry: no rain in the last 3 days</option>
+            <option value="1">Damp: rain on 1 of the last 3 days</option>
+            <option value="2" selected>Wet: rain on 2 or 3 of the last 3 days</option>
+          </select>
+        </div>
+        <div class="ctl" id="tide-box">
+          <label class="lbl" for="tide">Tide (coastal wards)</label>
+          <select id="tide"><option value="normal">Normal</option><option value="high" selected>High tide today</option></select>
+        </div>
+        <div class="ctl" id="river-box" hidden>
+          <label class="lbl" for="river">Ala River, as reported</label>
+          <select id="river"><option value="unknown">No report</option><option value="normal">Normal</option><option value="near">Close to the banks</option><option value="above">Over the banks</option></select>
+          <span class="hint">There is no public gauge on the Ala River. With no report, the network works without it.</span>
+        </div>
+        <div class="ctl">
+          <div class="row"><label class="lbl" for="drains">Blocked drains in <span id="drains-ward">ward</span></label><output id="drains-out" for="drains"></output></div>
+          <input id="drains" type="range" min="0" max="100" step="5">
+          <span class="hint">Share of drains reported blocked by residents</span>
+        </div>
+        <div class="gauges" id="gauges-box">
+          <span class="lbl">River gauges, against flood level</span>
+          <div id="gauges"></div>
+        </div>
+        <button class="btn secondary" type="button" id="reset">Reset to the example day</button>
+      </section>
+
+      <section class="card mapcard" aria-label="Ward map">
+        <div class="maphead"><h2 id="map-title">Lagos wards</h2><span class="hint">Schematic map, north at the top. Tap a ward.</span></div>
+        <div class="tiles" id="tiles"></div>
+        <div class="types"><span>Riverine: river overflow</span><span>Flash: rain plus blocked drains</span><span id="coastal-key">Coastal: tide holds water back</span></div>
+      </section>
+
+      <section class="card detail" aria-live="polite" id="detail"></section>
+    </div>
+
+    <section class="section" id="how">
+      <h2>How the risk is worked out</h2>
+      <p>A Bayesian network links each cause of flooding to its effects with probabilities. The numbers in the blue and dark boxes are for the ward you picked, worked out from today's conditions.</p>
+      <div class="card net">
+        <div class="lay">What we observe</div>
+        <div class="nodes six" id="obs"></div>
+        <div class="arrows six nodes" aria-hidden="true"><span>↓ runoff</span><span>↓ runoff</span><span>↓ runoff, overflow</span><span>↓ drainage</span><span>↓ drainage</span><span>↓ overflow</span></div>
+        <div class="lay">What it works out</div>
+        <div class="nodes three" id="hid"></div>
+        <div class="arrows" aria-hidden="true"><span>↓ all three feed the answer ↓</span></div>
+        <div style="display:flex;justify-content:center"><div class="node out" id="out"></div></div>
+      </div>
+      <div class="two">
+        <div class="card">
+          <h2>One probability table</h2>
+          <p class="small" style="margin:4px 0 12px">Chance the drains are overwhelmed, for each mix of its causes. The row for the picked ward's most likely case is shaded.</p>
+          <div class="scroll"><table id="cpt"></table></div>
+        </div>
+        <div class="card chart" id="kalman-card">
+          <h2>Why the river gauge is smoothed</h2>
+          <p class="small" style="margin:4px 0 0">Readings jump because of waves, debris and reading errors. A Kalman filter mixes each new reading with the trend so far, so one bad reading does not set off a false alarm.</p>
+          <div class="chips" id="gauge-chips" role="group" aria-label="Gauge"></div>
+          <div id="kalman"></div>
+          <div class="keys"><span>Dots: raw readings</span><span style="color:#0b5fff">Blue line: smoothed level</span><span style="color:#a50e0e">Dashed: flood level (assumed)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="report">
+      <h2>Report a blocked drain</h2>
+      <p>Residents' reports set the blocked-drains input for each ward. Try it: each report here adds 5% to that ward and the map updates. Reports stay on this device only.</p>
+      <form class="card report" id="report-form">
+        <label><span class="lbl">Ward</span><select id="report-ward"></select></label>
+        <label><span class="lbl">What you saw</span><select id="report-kind"><option value="5">Drain blocked with refuse</option><option value="5">Drain full of sand</option><option value="-5">Drain was cleared</option></select></label>
+        <button class="btn" type="submit">Send report</button>
+      </form>
+      <div class="toast" id="toast" role="status"></div>
+    </section>
+
+    <section class="section">
+      <h2>Where the numbers come from</h2>
+      <ul class="sources">
+        <li>Gauge stations at Kara, Isheri-North GRA, Majidun and Falomo are the ones the Lagos State Ministry of Environment reports. Their readings and flood levels here are examples.</li>
+        <li>Wards, flood types and low-lying areas follow NIHSA flood outlooks, Lagos and Ondo State alerts and news reports of past floods.</li>
+        <li>Probability tables are set by hand from those sources and stated in the code. They are not fitted to measured data yet.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap"><b>A guide for planning, not a promise.</b> Always follow <span id="agency">LASEMA and the Lagos State Ministry of Environment</span>.</div></footer>
+
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+scenario,ward,type,reported_flooded,risk_pct,level
+"Oyan Dam release, Oct 2024",Isheri,Riverine,yes,77.6,Severe
+"Oyan Dam release, Oct 2024",Agboyi-Ketu,Riverine,yes,77.6,Severe
+"Oyan Dam release, Oct 2024",Kara,Riverine,yes,77.5,Severe
+"Oyan Dam release, Oct 2024",Ikorodu (Majidun),Riverine,yes,77.4,Severe
+"Oyan Dam release, Oct 2024",Mushin,Flash,no,32.9,Moderate
+"Oyan Dam release, Oct 2024",Surulere,Flash,no,32.6,Moderate
+"Oyan Dam release, Oct 2024",Lekki,Coastal,no,31.8,Moderate
+"Oyan Dam release, Oct 2024",Ajah,Coastal,no,31.6,Moderate
+"Oyan Dam release, Oct 2024",Victoria Island,Coastal,no,30.7,Moderate
+"Oyan Dam release, Oct 2024",Ikoyi,Coastal,no,30.0,Moderate
+"Oyan Dam release, Oct 2024",Alimosho,Flash,no,27.9,Moderate
+"Oyan Dam release, Oct 2024",Ikeja,Flash,no,26.6,Moderate
+"10-hour downpour, Jul 2025",Isheri,Riverine,no,67.0,High
+"10-hour downpour, Jul 2025",Agboyi-Ketu,Riverine,no,67.0,High
+"10-hour downpour, Jul 2025",Kara,Riverine,no,66.7,High
+"10-hour downpour, Jul 2025",Ikorodu (Majidun),Riverine,no,66.3,High
+"10-hour downpour, Jul 2025",Lekki,Coastal,yes,65.2,High
+"10-hour downpour, Jul 2025",Ajah,Coastal,yes,65.1,High
+"10-hour downpour, Jul 2025",Victoria Island,Coastal,yes,64.3,High
+"10-hour downpour, Jul 2025",Ikoyi,Coastal,yes,63.6,High
+"10-hour downpour, Jul 2025",Mushin,Flash,yes,58.5,High
+"10-hour downpour, Jul 2025",Surulere,Flash,yes,58.1,High
+"10-hour downpour, Jul 2025",Alimosho,Flash,no,55.8,High
+"10-hour downpour, Jul 2025",Ikeja,Flash,yes,53.8,High
+"Lagos floods, 1 Jul 2026",Isheri,Riverine,no,67.0,High
+"Lagos floods, 1 Jul 2026",Agboyi-Ketu,Riverine,no,67.0,High
+"Lagos floods, 1 Jul 2026",Kara,Riverine,no,66.7,High
+"Lagos floods, 1 Jul 2026",Ikorodu (Majidun),Riverine,yes,66.3,High
+"Lagos floods, 1 Jul 2026",Lekki,Coastal,yes,65.2,High
+"Lagos floods, 1 Jul 2026",Ajah,Coastal,yes,65.1,High
+"Lagos floods, 1 Jul 2026",Victoria Island,Coastal,yes,64.3,High
+"Lagos floods, 1 Jul 2026",Ikoyi,Coastal,yes,63.6,High
+"Lagos floods, 1 Jul 2026",Mushin,Flash,no,58.5,High
+"Lagos floods, 1 Jul 2026",Surulere,Flash,no,58.1,High
+"Lagos floods, 1 Jul 2026",Alimosho,Flash,no,55.8,High
+"Lagos floods, 1 Jul 2026",Ikeja,Flash,yes,53.8,High
+"Akure downpour, Jun 2023",Ala waterway,Riverine,yes,86.2,Severe
+"Akure downpour, Jun 2023",Ayedun,Riverine,yes,86.0,Severe
+"Akure downpour, Jun 2023",Araromi,Riverine,yes,86.0,Severe
+"Akure downpour, Jun 2023",Irese,Riverine,no,85.7,Severe
+"Akure downpour, Jun 2023",Isinkan,Flash,no,57.9,High
+"Akure downpour, Jun 2023",Ijoka,Flash,no,56.9,High
+"Akure downpour, Jun 2023",Oja Oba,Flash,no,56.9,High
+"Akure downpour, Jun 2023",Oke-Aro,Flash,no,54.3,High
+"Akure downpour, Jun 2023",Oda,Flash,no,53.8,High
+"Dry day, Lagos",Mushin,Flash,no,10.8,Low
+"Dry day, Lagos",Surulere,Flash,no,10.7,Low
+"Dry day, Lagos",Isheri,Riverine,no,10.1,Low
+"Dry day, Lagos",Agboyi-Ketu,Riverine,no,10.1,Low
+"Dry day, Lagos",Lekki,Coastal,no,10.1,Low
+"Dry day, Lagos",Ajah,Coastal,no,10.0,Low
+"Dry day, Lagos",Kara,Riverine,no,9.9,Low
+"Dry day, Lagos",Ikorodu (Majidun),Riverine,no,9.6,Low
+"Dry day, Lagos",Victoria Island,Coastal,no,9.4,Low
+"Dry day, Lagos",Ikoyi,Coastal,no,8.9,Low
+"Dry day, Lagos",Alimosho,Flash,no,8.0,Low
+"Dry day, Lagos",Ikeja,Flash,no,7.0,Low

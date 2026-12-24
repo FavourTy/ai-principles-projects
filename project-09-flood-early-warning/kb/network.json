@@ -1,0 +1,637 @@
+{
+ "order": [
+  "rain",
+  "soil",
+  "low",
+  "drains",
+  "tide",
+  "river",
+  "runoff",
+  "overwhelmed",
+  "overflow",
+  "flood"
+ ],
+ "states": {
+  "rain": [
+   "none",
+   "moderate",
+   "heavy",
+   "extreme"
+  ],
+  "soil": [
+   "dry",
+   "damp",
+   "wet"
+  ],
+  "low": [
+   "no",
+   "yes"
+  ],
+  "drains": [
+   "clear",
+   "partly",
+   "blocked"
+  ],
+  "tide": [
+   "normal",
+   "high"
+  ],
+  "river": [
+   "normal",
+   "near",
+   "above"
+  ],
+  "runoff": [
+   "low",
+   "high"
+  ],
+  "overwhelmed": [
+   "no",
+   "yes"
+  ],
+  "overflow": [
+   "no",
+   "yes"
+  ],
+  "flood": [
+   "no",
+   "yes"
+  ]
+ },
+ "parents": {
+  "runoff": [
+   "rain",
+   "soil",
+   "low"
+  ],
+  "overwhelmed": [
+   "runoff",
+   "drains",
+   "tide"
+  ],
+  "overflow": [
+   "river",
+   "low"
+  ],
+  "flood": [
+   "overwhelmed",
+   "overflow"
+  ]
+ },
+ "priors": {
+  "rain": [
+   0.55,
+   0.3,
+   0.11,
+   0.04
+  ],
+  "soil": [
+   0.4,
+   0.35,
+   0.25
+  ],
+  "low": [
+   0.6,
+   0.4
+  ],
+  "drains": [
+   0.3,
+   0.45,
+   0.25
+  ],
+  "tide": [
+   0.7,
+   0.3
+  ],
+  "river": [
+   0.75,
+   0.18,
+   0.07
+  ]
+ },
+ "cpts": {
+  "runoff": [
+   {
+    "given": [
+     "none",
+     "dry",
+     "no"
+    ],
+    "p": [
+     0.98,
+     0.02
+    ]
+   },
+   {
+    "given": [
+     "none",
+     "dry",
+     "yes"
+    ],
+    "p": [
+     0.9653,
+     0.0347
+    ]
+   },
+   {
+    "given": [
+     "none",
+     "damp",
+     "no"
+    ],
+    "p": [
+     0.9702,
+     0.0298
+    ]
+   },
+   {
+    "given": [
+     "none",
+     "damp",
+     "yes"
+    ],
+    "p": [
+     0.9556,
+     0.0444
+    ]
+   },
+   {
+    "given": [
+     "none",
+     "wet",
+     "no"
+    ],
+    "p": [
+     0.9506,
+     0.0494
+    ]
+   },
+   {
+    "given": [
+     "none",
+     "wet",
+     "yes"
+    ],
+    "p": [
+     0.9363,
+     0.0637
+    ]
+   },
+   {
+    "given": [
+     "moderate",
+     "dry",
+     "no"
+    ],
+    "p": [
+     0.75,
+     0.25
+    ]
+   },
+   {
+    "given": [
+     "moderate",
+     "dry",
+     "yes"
+    ],
+    "p": [
+     0.6825,
+     0.3175
+    ]
+   },
+   {
+    "given": [
+     "moderate",
+     "damp",
+     "no"
+    ],
+    "p": [
+     0.705,
+     0.295
+    ]
+   },
+   {
+    "given": [
+     "moderate",
+     "damp",
+     "yes"
+    ],
+    "p": [
+     0.6415,
+     0.3585
+    ]
+   },
+   {
+    "given": [
+     "moderate",
+     "wet",
+     "no"
+    ],
+    "p": [
+     0.615,
+     0.385
+    ]
+   },
+   {
+    "given": [
+     "moderate",
+     "wet",
+     "yes"
+    ],
+    "p": [
+     0.5596,
+     0.4404
+    ]
+   },
+   {
+    "given": [
+     "heavy",
+     "dry",
+     "no"
+    ],
+    "p": [
+     0.4,
+     0.6
+    ]
+   },
+   {
+    "given": [
+     "heavy",
+     "dry",
+     "yes"
+    ],
+    "p": [
+     0.34,
+     0.66
+    ]
+   },
+   {
+    "given": [
+     "heavy",
+     "damp",
+     "no"
+    ],
+    "p": [
+     0.36,
+     0.64
+    ]
+   },
+   {
+    "given": [
+     "heavy",
+     "damp",
+     "yes"
+    ],
+    "p": [
+     0.306,
+     0.694
+    ]
+   },
+   {
+    "given": [
+     "heavy",
+     "wet",
+     "no"
+    ],
+    "p": [
+     0.28,
+     0.72
+    ]
+   },
+   {
+    "given": [
+     "heavy",
+     "wet",
+     "yes"
+    ],
+    "p": [
+     0.238,
+     0.762
+    ]
+   },
+   {
+    "given": [
+     "extreme",
+     "dry",
+     "no"
+    ],
+    "p": [
+     0.15,
+     0.85
+    ]
+   },
+   {
+    "given": [
+     "extreme",
+     "dry",
+     "yes"
+    ],
+    "p": [
+     0.1275,
+     0.8725
+    ]
+   },
+   {
+    "given": [
+     "extreme",
+     "damp",
+     "no"
+    ],
+    "p": [
+     0.135,
+     0.865
+    ]
+   },
+   {
+    "given": [
+     "extreme",
+     "damp",
+     "yes"
+    ],
+    "p": [
+     0.1148,
+     0.8852
+    ]
+   },
+   {
+    "given": [
+     "extreme",
+     "wet",
+     "no"
+    ],
+    "p": [
+     0.105,
+     0.895
+    ]
+   },
+   {
+    "given": [
+     "extreme",
+     "wet",
+     "yes"
+    ],
+    "p": [
+     0.0893,
+     0.9107
+    ]
+   }
+  ],
+  "overwhelmed": [
+   {
+    "given": [
+     "low",
+     "clear",
+     "normal"
+    ],
+    "p": [
+     0.98,
+     0.02
+    ]
+   },
+   {
+    "given": [
+     "low",
+     "clear",
+     "high"
+    ],
+    "p": [
+     0.637,
+     0.363
+    ]
+   },
+   {
+    "given": [
+     "low",
+     "partly",
+     "normal"
+    ],
+    "p": [
+     0.9433,
+     0.0567
+    ]
+   },
+   {
+    "given": [
+     "low",
+     "partly",
+     "high"
+    ],
+    "p": [
+     0.6131,
+     0.3869
+    ]
+   },
+   {
+    "given": [
+     "low",
+     "blocked",
+     "normal"
+    ],
+    "p": [
+     0.9065,
+     0.0935
+    ]
+   },
+   {
+    "given": [
+     "low",
+     "blocked",
+     "high"
+    ],
+    "p": [
+     0.5892,
+     0.4108
+    ]
+   },
+   {
+    "given": [
+     "high",
+     "clear",
+     "normal"
+    ],
+    "p": [
+     0.343,
+     0.657
+    ]
+   },
+   {
+    "given": [
+     "high",
+     "clear",
+     "high"
+    ],
+    "p": [
+     0.2229,
+     0.7771
+    ]
+   },
+   {
+    "given": [
+     "high",
+     "partly",
+     "normal"
+    ],
+    "p": [
+     0.2572,
+     0.7428
+    ]
+   },
+   {
+    "given": [
+     "high",
+     "partly",
+     "high"
+    ],
+    "p": [
+     0.1672,
+     0.8328
+    ]
+   },
+   {
+    "given": [
+     "high",
+     "blocked",
+     "normal"
+    ],
+    "p": [
+     0.1715,
+     0.8285
+    ]
+   },
+   {
+    "given": [
+     "high",
+     "blocked",
+     "high"
+    ],
+    "p": [
+     0.1115,
+     0.8885
+    ]
+   }
+  ],
+  "overflow": [
+   {
+    "given": [
+     "normal",
+     "no"
+    ],
+    "p": [
+     0.99,
+     0.01
+    ]
+   },
+   {
+    "given": [
+     "normal",
+     "yes"
+    ],
+    "p": [
+     0.97,
+     0.03
+    ]
+   },
+   {
+    "given": [
+     "near",
+     "no"
+    ],
+    "p": [
+     0.9,
+     0.1
+    ]
+   },
+   {
+    "given": [
+     "near",
+     "yes"
+    ],
+    "p": [
+     0.7,
+     0.3
+    ]
+   },
+   {
+    "given": [
+     "above",
+     "no"
+    ],
+    "p": [
+     0.55,
+     0.45
+    ]
+   },
+   {
+    "given": [
+     "above",
+     "yes"
+    ],
+    "p": [
+     0.2,
+     0.8
+    ]
+   }
+  ],
+  "flood": [
+   {
+    "given": [
+     "no",
+     "no"
+    ],
+    "p": [
+     0.99,
+     0.01
+    ]
+   },
+   {
+    "given": [
+     "no",
+     "yes"
+    ],
+    "p": [
+     0.1485,
+     0.8515
+    ]
+   },
+   {
+    "given": [
+     "yes",
+     "no"
+    ],
+    "p": [
+     0.198,
+     0.802
+    ]
+   },
+   {
+    "given": [
+     "yes",
+     "yes"
+    ],
+    "p": [
+     0.0297,
+     0.9703
+    ]
+   }
+  ]
+ },
+ "safest": {
+  "rain": "none",
+  "soil": "dry",
+  "drains": "clear",
+  "tide": "normal",
+  "river": "normal"
+ },
+ "labels": {
+  "rain": "Rainfall",
+  "soil": "Soil before today",
+  "low": "Low-lying ward",
+  "drains": "Blocked drains",
+  "tide": "Tide",
+  "river": "River level",
+  "runoff": "Surface runoff",
+  "overwhelmed": "Drains overwhelmed",
+  "overflow": "River overflow",
+  "flood": "Flood in the ward"
+ }
+}

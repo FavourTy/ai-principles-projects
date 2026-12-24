@@ -1,0 +1,33 @@
+{
+  "patients": 1000,
+  "with_fever": 993,
+  "outcomes": {
+    "refer_lassa": 329,
+    "none": 74,
+    "refer_severe": 97,
+    "refer_danger": 199,
+    "treat_malaria": 112,
+    "test_malaria": 119,
+    "test_typhoid": 70
+  },
+  "levels": {
+    "refer": 625,
+    "unclear": 74,
+    "treat": 112,
+    "test": 189
+  },
+  "rules_fired_mean": 7.46,
+  "rules_fired_max": 15,
+  "new_facts_mean": 7.46,
+  "plan_steps_mean": 2.52,
+  "plan_steps_max": 5,
+  "ms_mean": 0.235,
+  "ms_max": 3.294,
+  "fc_bc_agree": 1000,
+  "horn_clauses": 39,
+  "rules": 20,
+  "graph_triples": 37,
+  "fevers_untested": 317,
+  "lassa_flagged_with_exposure": 329,
+  "lassa_flagged_definition_only": 477
+}

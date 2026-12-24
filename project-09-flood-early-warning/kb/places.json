@@ -1,0 +1,46 @@
+{
+  "lagos": {
+    "name": "Lagos",
+    "agency": "LASEMA and the Lagos State Ministry of Environment",
+    "gauges": {
+      "isheri": {"name": "Isheri-North GRA", "river": "Ogun River", "threshold": 19.90, "near_margin": 0.30,
+        "readings": [19.32, 19.41, 19.38, 19.52, 19.60, 19.71, 20.65, 19.86, 19.94, 20.02]},
+      "kara": {"name": "Kara", "river": "Ogun River", "threshold": 2.40, "near_margin": 0.30,
+        "readings": [1.80, 1.86, 1.92, 1.95, 2.03, 2.08, 2.12, 2.15, 2.18, 2.20]},
+      "majidun": {"name": "Majidun", "river": "Ogun River estuary", "threshold": 1.60, "near_margin": 0.20,
+        "readings": [1.21, 1.25, 1.24, 1.31, 1.36, 1.38, 1.43, 1.44, 1.46, 1.47]},
+      "falomo": {"name": "Falomo", "river": "Lagos Lagoon", "threshold": 1.20, "near_margin": 0.15,
+        "readings": [0.71, 0.74, 0.69, 0.76, 0.73, 0.78, 0.75, 0.79, 0.77, 0.80]}
+    },
+    "wards": [
+      {"id": "kara", "name": "Kara", "type": "Riverine", "low": "yes", "coastal": false, "gauge": "kara", "drains": 55, "row": 0, "col": 0},
+      {"id": "isheri", "name": "Isheri", "type": "Riverine", "low": "yes", "coastal": false, "gauge": "isheri", "drains": 60, "row": 0, "col": 1},
+      {"id": "alimosho", "name": "Alimosho", "type": "Flash", "low": "no", "coastal": false, "gauge": null, "drains": 65, "row": 0, "col": 2},
+      {"id": "majidun", "name": "Ikorodu (Majidun)", "type": "Riverine", "low": "yes", "coastal": false, "gauge": "majidun", "drains": 50, "row": 0, "col": 3},
+      {"id": "agboyi", "name": "Agboyi-Ketu", "type": "Riverine", "low": "yes", "coastal": false, "gauge": "kara", "drains": 60, "row": 1, "col": 0},
+      {"id": "ikeja", "name": "Ikeja", "type": "Flash", "low": "no", "coastal": false, "gauge": null, "drains": 45, "row": 1, "col": 1},
+      {"id": "mushin", "name": "Mushin", "type": "Flash", "low": "yes", "coastal": false, "gauge": null, "drains": 75, "row": 1, "col": 2},
+      {"id": "surulere", "name": "Surulere", "type": "Flash", "low": "yes", "coastal": false, "gauge": null, "drains": 72, "row": 1, "col": 3},
+      {"id": "ikoyi", "name": "Ikoyi", "type": "Coastal", "low": "yes", "coastal": true, "gauge": "falomo", "drains": 35, "row": 2, "col": 0},
+      {"id": "vi", "name": "Victoria Island", "type": "Coastal", "low": "yes", "coastal": true, "gauge": "falomo", "drains": 45, "row": 2, "col": 1},
+      {"id": "lekki", "name": "Lekki", "type": "Coastal", "low": "yes", "coastal": true, "gauge": null, "drains": 60, "row": 2, "col": 2},
+      {"id": "ajah", "name": "Ajah", "type": "Coastal", "low": "yes", "coastal": true, "gauge": null, "drains": 58, "row": 2, "col": 3}
+    ]
+  },
+  "akure": {
+    "name": "Akure",
+    "agency": "the Ondo State Emergency Management Agency",
+    "gauges": {},
+    "wards": [
+      {"id": "oke-aro", "name": "Oke-Aro", "type": "Flash", "low": "no", "coastal": false, "gauge": null, "river_side": false, "drains": 50, "row": 0, "col": 0},
+      {"id": "ijoka", "name": "Ijoka", "type": "Flash", "low": "yes", "coastal": false, "gauge": null, "river_side": false, "drains": 60, "row": 0, "col": 1},
+      {"id": "oda", "name": "Oda", "type": "Flash", "low": "no", "coastal": false, "gauge": null, "river_side": false, "drains": 45, "row": 0, "col": 2},
+      {"id": "isinkan", "name": "Isinkan", "type": "Flash", "low": "yes", "coastal": false, "gauge": null, "river_side": false, "drains": 70, "row": 1, "col": 0},
+      {"id": "oja-oba", "name": "Oja Oba", "type": "Flash", "low": "no", "coastal": false, "gauge": null, "river_side": false, "drains": 75, "row": 1, "col": 1},
+      {"id": "ayedun", "name": "Ayedun", "type": "Riverine", "low": "yes", "coastal": false, "gauge": null, "river_side": true, "drains": 65, "row": 1, "col": 2},
+      {"id": "araromi", "name": "Araromi", "type": "Riverine", "low": "yes", "coastal": false, "gauge": null, "river_side": true, "drains": 65, "row": 2, "col": 0},
+      {"id": "ala", "name": "Ala waterway", "type": "Riverine", "low": "yes", "coastal": false, "gauge": null, "river_side": true, "drains": 70, "row": 2, "col": 1},
+      {"id": "irese", "name": "Irese", "type": "Riverine", "low": "yes", "coastal": false, "gauge": null, "river_side": true, "drains": 55, "row": 2, "col": 2}
+    ]
+  }
+}
